@@ -975,13 +975,30 @@ def shipment_request(
 
     # Truthy-state emission: an explicit False (or zero-valued float) must not
     # book its additional service — Options.items() filters by key, not state.
-    # The service-point detail members carry the chosen point's party data,
-    # not additionalServiceCode values, so they stay out of the code list.
+    # The service-point detail members and the code-resolution option carry
+    # service-point data, not additionalServiceCode values, so they stay out
+    # of the code list.
+    service_point_option_keys = (
+        provider_units.SERVICE_POINT_DETAIL_OPTIONS
+        | provider_units.SERVICE_POINT_CODE_OPTIONS
+    )
     additional_service_codes = [
         option.code
         for key, option in options.items()
-        if option.state and key not in provider_units.SERVICE_POINT_DETAIL_OPTIONS
+        if option.state and key not in service_point_option_keys
     ]
+
+    # options.postnord_service_point_code books to a chosen point by id
+    # alone: the request ships without a deliveryParty and the proxy
+    # resolves the code through the nearest lookup before the booking is
+    # sent (see proxy.create_shipment). Both usability violations refuse
+    # here, before anything is sent.
+    service_point_code = lib.identity(
+        str(options.postnord_service_point_code.state or "").strip() or None
+    )
+    code_error = _service_point_code_error(service_point_code, options, service)
+    if code_error:
+        raise lib.exceptions.FieldError(code_error)
 
     # A chosen service point switches the product into optional-service-point
     # mode (A7), per the official "MyPack Collect (19) + Addon: Optional
@@ -1298,6 +1315,14 @@ def shipment_request(
             # The proxy gates the implicit by-id customs document fetch on the
             # resolved service code and on the declaration having been embedded.
             basic_service_code=service,
+            # The code-resolution spec: the proxy anchors the nearest lookup
+            # on the payload recipient's address and re-runs this builder on
+            # the payload enriched with the matched point's detail options.
+            service_point_resolution=lib.identity(
+                dict(code=service_point_code, payload=payload)
+                if service_point_code
+                else None
+            ),
             customs_declared=(
                 customs_declaration is not None
                 or customs_declaration_cn23 is not None
@@ -1418,6 +1443,53 @@ def _required_notification(
         f"{' or '.join(choices)}, or the connection's postnord_default_notification"
     )
     return defaulted, error
+
+
+def _service_point_code_error(
+    service_point_code: typing.Optional[str],
+    options,
+    service: typing.Optional[str],
+) -> typing.Optional[dict]:
+    """The field errors an unusable ``postnord_service_point_code`` refuses with.
+
+    The code cannot ride beside the explicit detail options, and only MyPack
+    Collect (19) offers the resolution; either violation names the code
+    option and the offending keys. Returns None when the code is absent or
+    usable, leaving the explicit-options path untouched.
+    """
+    if not service_point_code:
+        return None
+
+    conflicting = sorted(
+        key
+        for key in provider_units.SERVICE_POINT_DETAIL_OPTIONS
+        if getattr(options, key).state
+    )
+    if conflicting:
+        return {
+            "options.postnord_service_point_code": (
+                "pass the service point code or the explicit service point "
+                "options, not both"
+            ),
+            **{
+                f"options.{key}": (
+                    "this explicit service point option conflicts with "
+                    "options.postnord_service_point_code"
+                )
+                for key in conflicting
+            },
+        }
+
+    if service != provider_units.SERVICE_POINT_CODE_SERVICE:
+        return {
+            "options.postnord_service_point_code": (
+                f"the service point code books only with MyPack Collect "
+                f"(service {provider_units.SERVICE_POINT_CODE_SERVICE}); "
+                f"this shipment books {service}"
+            )
+        }
+
+    return None
 
 
 def _service_point_details(options) -> typing.Optional[dict]:
