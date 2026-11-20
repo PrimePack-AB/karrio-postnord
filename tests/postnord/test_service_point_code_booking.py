@@ -9,6 +9,7 @@ the six-option form. A code outside the ten-nearest window, or a failed
 lookup, surfaces as a message with no booking request to PostNord.
 """
 
+import typing
 import unittest
 import urllib.parse
 from unittest.mock import patch
@@ -188,11 +189,10 @@ def booking_shipment(payload: dict) -> dict:
     request = gateway.mapper.create_shipment_request(
         models.ShipmentRequest(**payload)
     )
-    return {
-        key: value
-        for key, value in lib.to_dict(request.serialize())["shipment"][0].items()
-        if key != "messageDate"
-    }
+    shipment = typing.cast(
+        typing.Dict[str, typing.Any], lib.to_dict(request.serialize())
+    )["shipment"][0]
+    return {key: value for key, value in shipment.items() if key != "messageDate"}
 
 
 class TestPostNordServicePointCodeRequest(unittest.TestCase):
@@ -203,7 +203,9 @@ class TestPostNordServicePointCodeRequest(unittest.TestCase):
         request = gateway.mapper.create_shipment_request(
             shipment_request(CODE_OPTIONS)
         )
-        body = lib.to_dict(request.serialize())["shipment"][0]
+        body = typing.cast(
+            typing.Dict[str, typing.Any], lib.to_dict(request.serialize())
+        )["shipment"][0]
         # The resolution spec rides the ctx, stripped; the request itself has
         # no deliveryParty yet and the code's wire name is inert.
         self.assertEqual(
@@ -310,12 +312,11 @@ class TestPostNordServicePointCodeResolution(unittest.TestCase):
         # matched point's delivery address as deliveryParty (partyIdType
         # "156"), A7 appended after the explicit A3.
         self.assertEqual(booking_call.kwargs["method"], "POST")
+        booking_body = typing.cast(
+            typing.Dict[str, typing.Any], lib.to_dict(booking_call.kwargs["data"])
+        )["shipment"][0]
         sent = {
-            key: value
-            for key, value in lib.to_dict(booking_call.kwargs["data"])["shipment"][
-                0
-            ].items()
-            if key != "messageDate"
+            key: value for key, value in booking_body.items() if key != "messageDate"
         }
         self.assertEqual(
             sent, booking_shipment({**BASE_SHIPMENT_PAYLOAD, "options": {"sms_notification": True, **SIX_OPTION_DETAILS}})
