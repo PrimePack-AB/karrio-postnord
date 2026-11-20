@@ -12,6 +12,7 @@ import typing
 import karrio.lib as lib
 import karrio.core.models as models
 import karrio.providers.postnord.error as error
+import karrio.providers.postnord.units as provider_units
 import karrio.providers.postnord.utils as provider_utils
 
 
@@ -86,6 +87,60 @@ def parse_service_points_response(
     messages = error.parse_error_response(information, settings)
 
     return points, messages
+
+
+def service_point_resolution_request(
+    recipient, settings: provider_utils.Settings
+) -> lib.Serializable:
+    """Build the booking-time nearest query for ``postnord_service_point_code``.
+
+    The lookup anchors on the recipient address with the checkout-recommended
+    filter set (see the ``SERVICE_POINT_CODE_*`` constants): a karrio address
+    carries one street line, sent as ``streetName``; the spec makes the street
+    optional, so an address without one still runs the lookup on postal code
+    and city.
+    """
+    return service_points_request(
+        dict(
+            country_code=recipient.country_code,
+            postal_code=recipient.postal_code,
+            city=recipient.city,
+            street_name=recipient.address_line1,
+            number_of_points=provider_units.SERVICE_POINT_CODE_WINDOW_SIZE,
+            type_id=provider_units.SERVICE_POINT_CODE_TYPE_IDS,
+            context=provider_units.SERVICE_POINT_CODE_CONTEXT,
+        ),
+        settings,
+    )
+
+
+def match_service_point_code(
+    points: typing.List[dict], code: str
+) -> typing.Optional[dict]:
+    """Match a stripped service point code against normalized lookup points.
+
+    ``servicePointId`` values are unique within a country, so the first id
+    match wins. A matched point counts only when every member the booking
+    synthesis needs is present (id, name, and the complete delivery address):
+    a point missing an address member is treated as not found rather than
+    booked from partial data.
+    """
+    target = str(code).strip()
+    for point in points:
+        if str(point.get("id") or "").strip() != target:
+            continue
+        address = point.get("address") or {}
+        complete = all(
+            [
+                point.get("name"),
+                address.get("address_line1"),
+                address.get("city"),
+                address.get("postal_code"),
+                address.get("country_code"),
+            ]
+        )
+        return point if complete else None
+    return None
 
 
 def _normalize_service_point(point: dict) -> dict:
