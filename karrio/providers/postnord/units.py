@@ -256,6 +256,13 @@ class ShippingOption(lib.Enum):
         "servicepointCountryCode", str
     )
 
+    # Booking-time code resolution: the caller passes a servicePointId alone
+    # and the proxy resolves it through the nearest lookup into the six
+    # detail options above. Consumed by the connector before the booking is
+    # sent; the wire code is inert, so SERVICE_POINT_CODE_OPTIONS keeps it
+    # out of the code list.
+    postnord_service_point_code = lib.OptionEnum("servicepointCode", str)
+
     """ Unified Option type mapping """
     cash_on_delivery = postnord_cod
     insurance = postnord_insurance
@@ -362,6 +369,13 @@ SERVICE_POINT_DETAIL_OPTIONS = frozenset(
         ShippingOption.postnord_service_point_postal_code.name,
         ShippingOption.postnord_service_point_country_code.name,
     }
+)
+
+# The code-resolution option joins the detail options in the
+# additional_service_codes exclusion set: the proxy consumes it before the
+# booking is sent, so its wire code never reaches PostNord.
+SERVICE_POINT_CODE_OPTIONS = frozenset(
+    {ShippingOption.postnord_service_point_code.name}
 )
 
 
@@ -870,6 +884,21 @@ class ServicePointContext(lib.StrEnum):
     saturday_delivery = "saturdaydelivery"
     mypack_small = "mypacksmall"
     all = "all"
+
+
+# Booking-time service point code resolution (postnord_service_point_code).
+# The implicit lookup anchors on the recipient address with the Service
+# Points v5 checkout-recommended filter set (context optionalservicepoint;
+# optional service points plus parcel boxes, excluding collect-in-store 51
+# and early collect 73) and resolves the code only against the ten nearest
+# points — a farther deliberate choice books through the six explicit
+# options. The gate is the product the addon model belongs to: MyPack
+# Collect (19), whose official sample pairs the chosen point with A7.
+SERVICE_POINT_CODE_SERVICE = ShippingService.postnord_mypack_collect.value
+SERVICE_POINT_CODE_WINDOW_SIZE = 10
+SERVICE_POINT_CODE_CONTEXT = ServicePointContext.optional_service_point.value
+SERVICE_POINT_CODE_TYPE_IDS = "4,6,24,25,37,38,44,46,54,61,2"
+SERVICE_POINT_CODE_NOT_FOUND = "SERVICE_POINT_CODE_NOT_FOUND"
 
 
 class TrackingStatus(lib.Enum):
