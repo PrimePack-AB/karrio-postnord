@@ -1,12 +1,16 @@
 """Karrio PostNord client proxy."""
 
+import attr
 import datetime
 import http.client
+import typing
 import karrio.lib as lib
 import karrio.api.proxy as proxy
 import karrio.schemas.postnord.labels_ids_request as postnord_labels
 import karrio.schemas.postnord.shipment_response as postnord_res
 import karrio.mappers.postnord.settings as provider_settings
+import karrio.providers.postnord.error as provider_error
+import karrio.providers.postnord.service_points as provider_service_points
 import karrio.providers.postnord.shipment.create as provider_shipment
 import karrio.providers.postnord.units as provider_units
 from karrio.universal.mappers.rating_proxy import RatingMixinProxy
@@ -106,6 +110,21 @@ class Proxy(proxy.Proxy):
         return f"{self.settings.server_url}{path}?{query}"
 
     def create_shipment(self, request: lib.Serializable) -> lib.Deserializable[str]:
+        # options.postnord_service_point_code resolves before anything is
+        # sent: one budget-free nearest lookup turns the code into the six
+        # explicit detail options and the pure request builder re-runs on the
+        # enriched payload, so the deliveryParty and the A7 append flow
+        # through the unchanged build code. A code outside the ten-nearest
+        # window, or a failed lookup, never books: the resolver's fault body
+        # flows through the regular error parser into a Message (the
+        # entry_code build-fault precedent).
+        resolution = request.ctx.get("service_point_resolution")
+        if resolution is not None:
+            resolved = self._resolve_service_point_code(resolution)
+            if isinstance(resolved, lib.Deserializable):
+                return resolved
+            request = resolved
+
         # Format is selected by endpoint path: /labels/zpl for ZPL, else
         # /labels/pdf (default). Both take the identical ediInstruction body and
         # return the identical ediLabelResponse. The physical size travels as the
@@ -179,6 +198,93 @@ class Proxy(proxy.Proxy):
         return lib.Deserializable(
             response, lib.to_dict, dict(request.ctx, **customs_ctx)
         )
+
+    def _resolve_service_point_code(
+        self, resolution: dict
+    ) -> typing.Union[lib.Serializable, lib.Deserializable]:
+        """Resolve ``options.postnord_service_point_code`` to a bookable request.
+
+        Runs the nearest lookup anchored on the recipient address, matches the
+        stripped code against the returned points, and re-runs the pure
+        request builder on the payload enriched with the matched point's six
+        explicit detail options. Returns the rebuilt booking request on a
+        hit, or the fault response to return in place of a booking
+        otherwise: the fault body is the lookup's own error body (wrapper
+        composite faults, the API-gateway auth envelope) or a synthesized
+        ``SERVICE_POINT_CODE_NOT_FOUND`` composite fault naming the window's
+        candidate ids, and flows through the regular booking error parser —
+        a transport failure synthesizes a plain ``message`` body the parser
+        also surfaces.
+        """
+        payload = resolution["payload"]
+        lookup = provider_service_points.service_point_resolution_request(
+            payload.recipient, self.settings
+        )
+        try:
+            response = lib.request(
+                url=self._url(lookup.ctx["path"], **lookup.serialize()),
+                trace=self.trace_as("json"),
+                method="GET",
+            )
+        except (OSError, http.client.HTTPException) as failure:
+            return _fault_response(dict(message=f"service point lookup failed: {failure}"))
+
+        body = lib.failsafe(lambda: lib.to_dict(response))
+        if not isinstance(body, dict):
+            return _fault_response(
+                dict(
+                    message="service point lookup returned an unreadable body: "
+                    f"{response}"
+                )
+            )
+
+        information = body.get("servicePointInformationResponse") or {}
+        points, lookup_messages = provider_service_points.parse_service_points_response(
+            lib.Deserializable(body, lib.identity), self.settings
+        )
+        if lookup_messages:
+            return _fault_response(information)
+        if provider_error.parse_error_response(body, self.settings):
+            return _fault_response(body)
+
+        point = provider_service_points.match_service_point_code(
+            points, resolution["code"]
+        )
+        if point is None:
+            candidate_ids = ", ".join(
+                str(candidate.get("id")) for candidate in points if candidate.get("id")
+            )
+            return _fault_response(
+                dict(
+                    compositeFault=dict(
+                        faults=[
+                            dict(
+                                faultCode=provider_units.SERVICE_POINT_CODE_NOT_FOUND,
+                                explanationText=(
+                                    f"options.postnord_service_point_code "
+                                    f"{resolution['code']!r} matched none of the "
+                                    f"{len(points)} nearest service points"
+                                    + (
+                                        f"; candidate ids: {candidate_ids}"
+                                        if candidate_ids
+                                        else "; the lookup returned no service points"
+                                    )
+                                ),
+                            )
+                        ]
+                    )
+                )
+            )
+
+        options = {
+            key: value
+            for key, value in (payload.options or {}).items()
+            if key != provider_units.ShippingOption.postnord_service_point_code.name
+        }
+        enriched = attr.evolve(
+            payload, options={**options, **_service_point_code_options(point)}
+        )
+        return provider_shipment.shipment_request(enriched, self.settings)
 
     def _get_customs_printouts(self, response: str, label_type: str) -> dict:
         """Fetch the standalone customs printouts for a customs booking.
@@ -383,6 +489,30 @@ class Proxy(proxy.Proxy):
             response,
             lambda res: [(identifier, lib.to_dict(data)) for identifier, data in res],
         )
+
+
+def _fault_response(body: dict) -> lib.Deserializable:
+    """A fault body as the response to return in place of a booking."""
+    return lib.Deserializable(body, lib.identity)
+
+
+def _service_point_code_options(point: dict) -> dict:
+    """The six explicit service point options synthesized from a matched point.
+
+    The values come from the point's normalized delivery address (the
+    EDI/label address, not the visiting address), with the street as the
+    joined street name and number the normalization already produced.
+    """
+    option = provider_units.ShippingOption
+    address = point["address"]
+    return {
+        option.postnord_service_point_id.name: str(point["id"]),
+        option.postnord_service_point_name.name: point["name"],
+        option.postnord_service_point_street.name: address["address_line1"],
+        option.postnord_service_point_city.name: address["city"],
+        option.postnord_service_point_postal_code.name: address["postal_code"],
+        option.postnord_service_point_country_code.name: address["country_code"],
+    }
 
 
 def _parse_transit_times(response):
