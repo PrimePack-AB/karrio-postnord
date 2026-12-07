@@ -160,6 +160,7 @@ points, messages = service_points.parse_service_points_response(
 
 Passing `northing` and `easting` instead of an address selects the coordinate lookup.
 Each point is a dict with `id`, `name`, `type`, `address` (the delivery address used for EDI and labels), `visiting_address` (where the customer goes to collect, when PostNord returns one), `coordinates`, `opening_hours`, and `distance`.
+A failed lookup returns no points and its faults as messages; when the key is not authorized for the Service Points product, the API gateway's 403 envelope comes back as an explicit authorization message, as for tracking.
 
 A chosen point books through the six `postnord_service_point_*` shipment options (see [Shipment options](#shipment-options)): the point is sent as the EDI `deliveryParty` — `partyIdentification` carrying the service point id with `partyIdType` `"156"` — plus the point's name and address, with `A7` appended automatically (SMS only through an explicit `sms_notification`); incomplete details reject the booking with a field error naming the missing options.
 
