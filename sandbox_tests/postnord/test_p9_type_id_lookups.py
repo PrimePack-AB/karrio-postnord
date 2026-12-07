@@ -4,13 +4,16 @@ The first P9 run was refused before booking: the booking-time nearest
 lookup ``postnord_service_point_code`` runs (``SERVICE_POINT_CODE_TYPE_IDS``,
 the swagger's recommended optionalservicepoint set) answered
 ``invalidTypeId`` "Invalid typeId: 4 for countryCode: SE". These segments
-send the same Service Points v5 nearest byaddress GET from the same
-Göteborg recipient (ten nearest, context optionalservicepoint) with the
-typeId filter varied: each ruled id alone, the full ruled set, and the
-ruled set minus every id refused alone. Each lookup is its own one-shot
-segment; none books, so none draws on the booking budget. The reduced set
-fires only when at least one id was refused alone in this run and some
-were accepted; otherwise it skips without burning its marker.
+send the same Service Points v5 nearest byaddress GET (ten nearest,
+context optionalservicepoint) with the typeId filter varied: each ruled id
+alone, the full ruled set, and the ruled set minus every id refused alone.
+The ``p9_type_id_*`` segments anchor on the Göteborg recipient the P9
+booking uses; the ``p9_type_id_dk_*`` segments repeat the round from a
+Copenhagen address, to see which ids the lookup accepts for DK. Each lookup
+is its own one-shot segment; none books, so none draws on the booking
+budget. A reduced set fires only when at least one id was refused alone in
+the same run and some were accepted; otherwise it skips without burning
+its marker.
 """
 
 import typing
@@ -24,25 +27,47 @@ import karrio.providers.postnord.units as provider_units
 from . import harness, payloads
 
 SEGMENT_PREFIX = "p9_type_id"
+DK_PREFIX = f"{SEGMENT_PREFIX}_dk"
 RULED_IDS: typing.Tuple[str, ...] = tuple(
     provider_units.SERVICE_POINT_CODE_TYPE_IDS.split(",")
 )
+COPENHAGEN = {
+    "address_line1": "Vesterbrogade 10",
+    "city": "København V",
+    "postal_code": "1620",
+    "country_code": "DK",
+    "person_name": "Test Receiver",
+    "company_name": "Receiver ApS",
+    "phone_number": "+4520123456",
+    "email": "receiver@example.com",
+}
 
 
-def lookup_request(type_ids: typing.Sequence[str], settings) -> lib.Serializable:
-    recipient = lib.to_object(models.Address, payloads.GOTHENBURG)
-    return service_points.service_points_request(
+def lookup(gateway, recipient: dict, type_ids: typing.Sequence[str]):
+    """The connector's nearest byaddress GET with the typeId filter replaced.
+
+    Every other parameter is the booking-time resolution query's
+    (``service_point_resolution_request``): the recipient's country, postal
+    code, city, and street, the ten-nearest window, and the context.
+    """
+    address = models.Address(**recipient)
+    request = service_points.service_points_request(
         dict(
-            country_code=recipient.country_code,
-            postal_code=recipient.postal_code,
-            city=recipient.city,
-            street_name=recipient.address_line1,
+            country_code=address.country_code,
+            postal_code=address.postal_code,
+            city=address.city,
+            street_name=address.address_line1,
             number_of_points=provider_units.SERVICE_POINT_CODE_WINDOW_SIZE,
             type_id=",".join(type_ids),
             context=provider_units.SERVICE_POINT_CODE_CONTEXT,
         ),
-        settings,
+        gateway.settings,
     )
+    response = gateway.proxy.find_service_points(request)
+    _, messages = service_points.parse_service_points_response(
+        response, gateway.settings
+    )
+    return messages
 
 
 def outcome(body: typing.Any) -> dict:
@@ -74,22 +99,18 @@ def outcome(body: typing.Any) -> dict:
 
 class TestSandboxP9TypeIdLookups(unittest.TestCase):
     session: harness.Session
-    refused: typing.List[str] = []
-    accepted: typing.List[str] = []
+    verdicts: typing.Dict[str, typing.Dict[str, bool]] = {}
 
     @classmethod
     def setUpClass(cls):
         cls.session = harness.require_segment(SEGMENT_PREFIX)
 
-    def _lookup(self, segment: str, type_ids: typing.Sequence[str]) -> dict:
+    def _lookup(
+        self, segment: str, recipient: dict, type_ids: typing.Sequence[str]
+    ) -> dict:
         harness.require_fire(self, self.session, segment)
         gateway = self.session.gateway()
-        response = gateway.proxy.find_service_points(
-            lookup_request(type_ids, gateway.settings)
-        )
-        _, messages = service_points.parse_service_points_response(
-            response, gateway.settings
-        )
+        messages = lookup(gateway, recipient, type_ids)
         bodies = self.session.capture_gateway_calls(gateway, segment)
         result = dict(
             type_ids=list(type_ids),
@@ -100,20 +121,38 @@ class TestSandboxP9TypeIdLookups(unittest.TestCase):
         self.session.write_result(segment, result)
         return result
 
-    def test_1_each_id_alone(self):
+    def _each_id_alone(self, prefix: str, recipient: dict) -> None:
+        verdicts = self.verdicts.setdefault(prefix, {})
         for type_id in RULED_IDS:
             with self.subTest(type_id=type_id):
-                result = self._lookup(f"{SEGMENT_PREFIX}_{type_id}", [type_id])
-                refused = bool(result["messages"]) or bool(result["faults"])
-                (self.refused if refused else self.accepted).append(type_id)
+                result = self._lookup(f"{prefix}_{type_id}", recipient, [type_id])
+                verdicts[type_id] = not (result["messages"] or result["faults"])
 
-    def test_2_full_ruled_set(self):
-        self._lookup(f"{SEGMENT_PREFIX}_full", RULED_IDS)
-
-    def test_3_ruled_set_minus_refused(self):
-        if not self.refused or not self.accepted:
+    def _ruled_set_minus_refused(self, prefix: str, recipient: dict) -> None:
+        verdicts = self.verdicts.get(prefix, {})
+        accepted = [type_id for type_id in RULED_IDS if verdicts.get(type_id)]
+        refused = [type_id for type_id in RULED_IDS if verdicts.get(type_id) is False]
+        if not refused or not accepted:
             self.skipTest(
                 "the reduced set needs both refused and accepted single ids "
-                f"from this run (refused {self.refused}, accepted {self.accepted})"
+                f"from this run (refused {refused}, accepted {accepted})"
             )
-        self._lookup(f"{SEGMENT_PREFIX}_reduced", self.accepted)
+        self._lookup(f"{prefix}_reduced", recipient, accepted)
+
+    def test_1_each_id_alone(self):
+        self._each_id_alone(SEGMENT_PREFIX, payloads.GOTHENBURG)
+
+    def test_2_full_ruled_set(self):
+        self._lookup(f"{SEGMENT_PREFIX}_full", payloads.GOTHENBURG, RULED_IDS)
+
+    def test_3_ruled_set_minus_refused(self):
+        self._ruled_set_minus_refused(SEGMENT_PREFIX, payloads.GOTHENBURG)
+
+    def test_4_dk_each_id_alone(self):
+        self._each_id_alone(DK_PREFIX, COPENHAGEN)
+
+    def test_5_dk_full_ruled_set(self):
+        self._lookup(f"{DK_PREFIX}_full", COPENHAGEN, RULED_IDS)
+
+    def test_6_dk_ruled_set_minus_refused(self):
+        self._ruled_set_minus_refused(DK_PREFIX, COPENHAGEN)
