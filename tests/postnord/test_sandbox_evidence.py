@@ -84,6 +84,7 @@ EXPECTED_SEGMENTS = {
         for prefix in ("", "dk_", "fi_", "no_")
         for case in TYPE_ID_CASES
     },
+    "p9_service_point_code": {"response.parsed"},
 }
 
 
@@ -204,7 +205,7 @@ class TestSandboxEvidenceManifest(unittest.TestCase):
                 self.assertEqual(entry["source_sha256"], table[source])
                 pinned += 1
         # every byte-identical fixture, the printouts included, is pinned
-        self.assertEqual(pinned, 68)
+        self.assertEqual(pinned, 69)
 
     def test_redacted_fixtures_record_no_source_digest(self):
         table = note_capture_table()
@@ -481,6 +482,30 @@ class TestSandboxEvidenceSecrets(unittest.TestCase):
                             sorted({point["type"]["typeId"] for point in points}),
                             outcome,
                         )
+
+    def test_the_p9_code_resolved_booking_is_an_accepted_label(self):
+        fixture = "p9-service-point-code.response.json"
+        entry = {e["fixture"]: e for e in manifest()["fixtures"]}[fixture]
+        self.assertTrue(entry["byte_identical"])
+        self.assertTrue(entry["probe_note"].endswith("service-point-type-id-sandbox-probe.md"))
+        body = json.loads((FIXTURE_DIR / fixture).read_text())["body"]
+        (information,) = body["bookingResponse"]["idInformation"]
+        self.assertEqual(information["status"], "OK")
+        (assigned,) = information["ids"]
+        self.assertEqual(assigned["idType"], "itemId")
+        self.assertRegex(assigned["printId"], r"^[0-9a-f]{32}$")
+        faults = information["errorResponse"]["compositeFault"]["faults"]
+        self.assertEqual([fault["faultCode"] for fault in faults], ["SAE-BR-25062401"])
+        (printout,) = body["labelPrintout"]
+        self.assertEqual(printout["itemIds"][0]["basicServiceCode"], "19")
+        composition = {
+            kind: count for kind, count in printout["printoutComposition"].items() if count
+        }
+        self.assertEqual(composition, {"label": 1})
+        self.assertEqual(printout["printout"]["labelFormat"], "PDF")
+        data = printout["printout"]["data"]
+        self.assertIn("omitted", data)
+        self.assertRegex(data["sha256"][0], r"^[0-9a-f]{64}$")
 
 
 if __name__ == "__main__":

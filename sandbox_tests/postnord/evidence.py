@@ -89,6 +89,7 @@ PHONE_POLICY_NOTE = "docs/notes/sandbox/phone-number-policy-sandbox-probe.md"
 ROUND_NINE = "20261207T134302Z"
 ROUND_NINE_DK = "20261207T134511Z"
 ROUND_NINE_FI_NO = "20261207T134808Z"
+ROUND_NINE_BOOKING = "20261207T135110Z"
 TYPE_ID_NOTE = "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
 
 CATALOG: typing.Tuple[FixtureSpec, ...] = (
@@ -530,6 +531,26 @@ TYPE_ID_LOOKUPS: typing.Tuple[typing.Tuple[str, str, int, str, str], ...] = (
 
 CATALOG = CATALOG + tuple(
     _type_id_lookup_spec(*lookup) for lookup in TYPE_ID_LOOKUPS
+) + (
+    FixtureSpec(
+        fixture="p9-service-point-code.response.json",
+        kind="response.parsed",
+        segment="p9_service_point_code",
+        run=ROUND_NINE_BOOKING,
+        capture="003-p9_service_point_code.response.parsed.json",
+        description=(
+            "a domestic SE to SE PDF MyPack Collect (19) booking through the "
+            "connector with postnord_service_point_code 233274, the nearest "
+            "point to the Göteborg recipient: the connector's resolution "
+            "lookup (typeId 25,54,2) matched it and the booking was sent with "
+            "it as deliveryParty (partyIdType 156) and A3 plus A7; accepted, "
+            "bookingId, item id, and printId allocated, printoutComposition "
+            "{label: 1}, and one SAE-BR-25062401 \"Invalid Customer Number "
+            "for Application Id\" fault in RuleAction LOG_MODE (no "
+            "applicationId was sent)."
+        ),
+        probe_note=TYPE_ID_NOTE,
+    ),
 )
 
 

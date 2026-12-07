@@ -5,8 +5,8 @@ created: 2026-12-07
 
 # PostNord service point typeId sandbox probe
 
-*Grounding the typeId filter of `postnord_service_point_code` resolution in test-mode truth: which ids of the then-ruled single `SERVICE_POINT_CODE_TYPE_IDS` set the Service Points v5 nearest lookup accepts for SE, DK, FI, and NO.*
-*Repo-origin note, not ported from the fork: created 2026-12-07, evidencing the P9 typeId lookup round through the env-gated harness (segments in `sandbox_tests/postnord/test_p9_type_id_lookups.py`). Captures live under `$XDG_STATE_HOME/karrio-postnord/sandbox/` — `~/.local/state/karrio-postnord/sandbox/` at the default root — and are cited by run directory, file name, and sha256 only. Credentials are referenced by environment variable name only; no apikey, customer number, or application id value appears in this note.*
+*Grounding `postnord_service_point_code` resolution in test-mode truth: which ids of the then-ruled single `SERVICE_POINT_CODE_TYPE_IDS` set the Service Points v5 nearest lookup accepts for SE, DK, FI, and NO, and the P9 code-resolved booking on the per-country sets ruled from them.*
+*Repo-origin note, not ported from the fork: created 2026-12-07, evidencing the P9 typeId lookup round and the P9 booking through the env-gated harness (segments in `sandbox_tests/postnord/test_p9_type_id_lookups.py` and `sandbox_tests/postnord/test_p9_service_point_code.py`). Captures live under `$XDG_STATE_HOME/karrio-postnord/sandbox/` — `~/.local/state/karrio-postnord/sandbox/` at the default root — and are cited by run directory, file name, and sha256 only. Credentials are referenced by environment variable name only; no apikey, customer number, or application id value appears in this note.*
 
 ## Why the round ran
 
@@ -113,3 +113,19 @@ The 52 responses are committed as `tests/postnord/fixtures/sandbox/p9-type-id-<c
 | 20261207T134808Z | `025-p9_type_id_fi_reduced.response.parsed.json` | `313e0201fda6f71d81a51bea22d277e195a7b60c118ee70507920e8d634d0add` |
 | 20261207T134808Z | `049-p9_type_id_no_full.response.parsed.json` | `5bad95be8a1ced1cb3902ffb5861336c1cac14c16f6a07dc040fdca2724393d8` |
 | 20261207T134808Z | `051-p9_type_id_no_reduced.response.parsed.json` | `09bff4302a8cf49a1936d9c31c68643da4b8980cbe643022d2a080680b656987` |
+
+## P9 booking
+
+With the per-country map in place, P9 fired once on 2026-12-07 in run `20261207T135110Z`, drawing one booking from the default budget of four.
+Its pre-lookup and the connector's resolution lookup sent the same SE query (`typeId=25,54,2`, ten nearest from Kungsgatan 10, 41119 Göteborg), and both responses are byte-identical to the committed `p9-type-id-reduced.response.json` lookup (sha256 `643376d976d54fe30c4e7f9c1afbc8bd12e7656df55601b81d7be15cb9eba197`): the excluded 24 point is not among the ten nearest, so the window was unchanged.
+The nearest point, servicePointId `233274` ("Hemköp Linnegatan", typeId 25, delivery address Linnégatan 36A, 41304 Göteborg), was passed as `postnord_service_point_code`; the connector matched it and sent the MyPack Collect (19) booking with it as `deliveryParty` (`partyIdentification` `233274`, `partyIdType` `"156"`) and additional services `A3` and `A7`, as the captured request records.
+PostNord accepted the booking: status OK, bookingId `ILPN0010NCHA8PAXOGJOVVQQLYZPLC`, item id `00173215400197304072`, printId `6c875eb6550447bc84511a909c7d37e0`, `printoutComposition` `{label: 1}`, one one-page PDF, and the log-mode fault SAE-BR-25062401 "Invalid Customer Number for Application Id" that every P8 booking also drew.
+The label's text carries the point's name and street; its content is not reproduced here.
+The booking response is committed as `tests/postnord/fixtures/sandbox/p9-service-point-code.response.json`, byte-identical to its capture; the printout stays in the run directory only.
+
+| Run | File | sha256 |
+|---|---|---|
+| 20261207T135110Z | `001-p9_service_point_code_nearest.response.parsed.json` | `643376d976d54fe30c4e7f9c1afbc8bd12e7656df55601b81d7be15cb9eba197` |
+| 20261207T135110Z | `002-p9_service_point_code.response.parsed.json` | `643376d976d54fe30c4e7f9c1afbc8bd12e7656df55601b81d7be15cb9eba197` |
+| 20261207T135110Z | `003-p9_service_point_code.response.parsed.json` | `e0cc7566d23bf931edf7c660e18e34ae953a8086b3f958486dc92dec50187491` |
+| 20261207T135110Z | `003-p9_service_point_code.printout01.pdf` | `d57b564b4c94a92aa94b93a97897d7382bd2dca277e6f933076983e7731708c8` |

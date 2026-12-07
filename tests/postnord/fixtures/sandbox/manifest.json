@@ -980,6 +980,20 @@
    "description": "a Service Points v5 nearest byaddress lookup through the connector from an Oslo address (NO 0154) (ten nearest, context optionalservicepoint) with typeId 37,2 (the ruled set minus every id refused alone): accepted, ten points: six of typeId 37 (Servicepartner) and four of typeId 2 (Parcel Box Location).",
    "notes": null,
    "probe_note": "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
+  },
+  {
+   "fixture": "p9-service-point-code.response.json",
+   "kind": "response.parsed",
+   "segment": "p9_service_point_code",
+   "source_run": "20261207T135110Z",
+   "source_file": "003-p9_service_point_code.response.parsed.json",
+   "source_path": "20261207T135110Z/003-p9_service_point_code.response.parsed.json",
+   "source_sha256": "e0cc7566d23bf931edf7c660e18e34ae953a8086b3f958486dc92dec50187491",
+   "sha256": "e0cc7566d23bf931edf7c660e18e34ae953a8086b3f958486dc92dec50187491",
+   "byte_identical": true,
+   "description": "a domestic SE to SE PDF MyPack Collect (19) booking through the connector with postnord_service_point_code 233274, the nearest point to the Göteborg recipient: the connector's resolution lookup (typeId 25,54,2) matched it and the booking was sent with it as deliveryParty (partyIdType 156) and A3 plus A7; accepted, bookingId, item id, and printId allocated, printoutComposition {label: 1}, and one SAE-BR-25062401 \"Invalid Customer Number for Application Id\" fault in RuleAction LOG_MODE (no applicationId was sent).",
+   "notes": null,
+   "probe_note": "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
   }
  ]
 }
