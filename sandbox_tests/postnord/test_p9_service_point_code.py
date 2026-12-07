@@ -13,6 +13,8 @@ one and fires once, never retrying a rejection.
 """
 
 import base64
+import json
+import pathlib
 import typing
 import unittest
 
@@ -47,6 +49,15 @@ def mapped_spec(gateway, code: str) -> typing.Optional[dict]:
     """The mapped request's resolution spec, or None when building refused."""
     request = gateway.mapper.create_shipment_request(shipment_request(code))
     return request.ctx.get("service_point_resolution")
+
+
+def captured_booking_request(capture_dir: pathlib.Path) -> dict:
+    """The segment's captured booking request: the labels-path POST."""
+    for path in sorted(capture_dir.glob(f"*-{SEGMENT}.request.json")):
+        captured = json.loads(path.read_text())
+        if "/rest/shipment/v3/edi/labels/" in str(captured.get("url") or ""):
+            return captured
+    raise AssertionError(f"no booking request captured under {capture_dir}")
 
 
 def nearest_point_id(gateway) -> str:
@@ -124,17 +135,13 @@ class TestSandboxP9ServicePointCode(unittest.TestCase):
         )
 
         # The resolution ran implicitly: one nearest GET, then the booking
-        # POST whose body carries the matched point as the deliveryParty.
+        # POST whose captured request carries the matched point as the
+        # deliveryParty.
         self.assertEqual(len(bodies), 2, "expected the lookup GET and the booking")
-        booking = typing.cast(
-            typing.Dict[str, typing.Any], lib.to_dict(bodies[-1])
-        )["shipment"][0]
-        party = booking.get("parties", {}).get("deliveryParty", {})
-        self.assertEqual(
-            party.get("partyIdentification", {}).get("partyIdType"), "156"
-        )
-        self.assertEqual(party.get("partyIdentification", {}).get("partyId"), code)
-        self.assertIn(
-            "A7",
-            booking.get("service", {}).get("additionalServiceCode", []),
-        )
+        booking = captured_booking_request(self.session.capture_dir)["data"][
+            "shipment"
+        ][0]
+        party = booking["parties"]["deliveryParty"]
+        self.assertEqual(party["partyIdentification"]["partyIdType"], "156")
+        self.assertEqual(party["partyIdentification"]["partyId"], code)
+        self.assertIn("A7", booking["service"]["additionalServiceCode"])
