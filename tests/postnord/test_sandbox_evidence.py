@@ -81,7 +81,7 @@ EXPECTED_SEGMENTS = {
     "p8_phone_policy_18_no_consignee_phone": {"response.parsed"},
     **{
         f"p9_type_id_{prefix}{case}": {"response.parsed"}
-        for prefix in ("", "dk_")
+        for prefix in ("", "dk_", "fi_", "no_")
         for case in TYPE_ID_CASES
     },
 }
@@ -204,7 +204,7 @@ class TestSandboxEvidenceManifest(unittest.TestCase):
                 self.assertEqual(entry["source_sha256"], table[source])
                 pinned += 1
         # every byte-identical fixture, the printouts included, is pinned
-        self.assertEqual(pinned, 42)
+        self.assertEqual(pinned, 68)
 
     def test_redacted_fixtures_record_no_source_digest(self):
         table = note_capture_table()
@@ -432,28 +432,31 @@ class TestSandboxEvidenceSecrets(unittest.TestCase):
                 self.assertNotIn("SAO-HR-25060301", json.dumps(body))
 
     def test_the_p9_type_id_lookups_accept_per_country(self):
-        # case: (SE outcome, DK outcome); a list is the accepted point
+        # case: (SE, DK, FI, NO outcomes); a list is the accepted point
         # typeIds, a str the single fault's code and explanation text.
         refused = 'invalidTypeId: Invalid typeId: {} for countryCode: {}'
         empty = "API-400: No service points found"
-        cases: typing.Dict[str, typing.Tuple[typing.Any, typing.Any]] = {
-            "4": (refused.format(4, "SE"), empty),
-            "6": (refused.format(6, "SE"), [6]),
-            "24": ([24], refused.format(24, "DK")),
-            "25": ([25], refused.format(25, "DK")),
-            "37": (refused.format(37, "SE"), refused.format(37, "DK")),
-            "38": (refused.format(38, "SE"), refused.format(38, "DK")),
-            "44": (refused.format(44, "SE"), [44]),
-            "46": (refused.format(46, "SE"), empty),
-            "54": ([54], refused.format(54, "DK")),
-            "61": (refused.format(61, "SE"), refused.format(61, "DK")),
-            "2": ([2], [2]),
-            "full": (refused.format(4, "SE"), refused.format(24, "DK")),
-            "reduced": ([2, 25], [2, 6, 44]),
+        def fi_no(type_id: int) -> typing.Tuple[str, str]:
+            return refused.format(type_id, "FI"), refused.format(type_id, "NO")
+
+        cases: typing.Dict[str, typing.Tuple[typing.Any, ...]] = {
+            "4": (refused.format(4, "SE"), empty, *fi_no(4)),
+            "6": (refused.format(6, "SE"), [6], *fi_no(6)),
+            "24": ([24], refused.format(24, "DK"), *fi_no(24)),
+            "25": ([25], refused.format(25, "DK"), *fi_no(25)),
+            "37": (refused.format(37, "SE"), refused.format(37, "DK"), fi_no(37)[0], [37]),
+            "38": (refused.format(38, "SE"), refused.format(38, "DK"), [38], fi_no(38)[1]),
+            "44": (refused.format(44, "SE"), [44], *fi_no(44)),
+            "46": (refused.format(46, "SE"), empty, *fi_no(46)),
+            "54": ([54], refused.format(54, "DK"), *fi_no(54)),
+            "61": (refused.format(61, "SE"), refused.format(61, "DK"), *fi_no(61)),
+            "2": ([2], [2], [2], [2]),
+            "full": (refused.format(4, "SE"), refused.format(24, "DK"), *fi_no(4)),
+            "reduced": ([2, 25], [2, 6, 44], [2, 38], [2, 37]),
         }
         entries = {e["fixture"]: e for e in manifest()["fixtures"]}
         for case, expected in cases.items():
-            for prefix, outcome in zip(("", "dk-"), expected):
+            for prefix, outcome in zip(("", "dk-", "fi-", "no-"), expected, strict=True):
                 fixture = f"p9-type-id-{prefix}{case}.response.json"
                 with self.subTest(fixture=fixture):
                     entry = entries[fixture]

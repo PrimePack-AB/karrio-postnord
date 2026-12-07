@@ -88,6 +88,7 @@ ROUND_EIGHT = "20261109T111647Z"
 PHONE_POLICY_NOTE = "docs/notes/sandbox/phone-number-policy-sandbox-probe.md"
 ROUND_NINE = "20261207T134302Z"
 ROUND_NINE_DK = "20261207T134511Z"
+ROUND_NINE_FI_NO = "20261207T134808Z"
 TYPE_ID_NOTE = "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
 
 CATALOG: typing.Tuple[FixtureSpec, ...] = (
@@ -380,7 +381,11 @@ CATALOG: typing.Tuple[FixtureSpec, ...] = (
 def _type_id_lookup_spec(
     run: str, case: str, stem: int, type_ids: str, outcome: str
 ) -> FixtureSpec:
-    dk = case.startswith("dk_")
+    origin = {
+        "dk": "a Copenhagen address (DK 1620)",
+        "fi": "a Helsinki address (FI 00100)",
+        "no": "an Oslo address (NO 0154)",
+    }.get(case.split("_")[0], "the Göteborg recipient (SE 41119)")
     return FixtureSpec(
         fixture=f"p9-type-id-{case.replace('_', '-')}.response.json",
         kind="response.parsed",
@@ -389,13 +394,8 @@ def _type_id_lookup_spec(
         capture=f"{stem:03d}-p9_type_id_{case}.response.parsed.json",
         description=(
             "a Service Points v5 nearest byaddress lookup through the "
-            "connector from "
-            + (
-                "a Copenhagen address (DK 1620)"
-                if dk
-                else "the Göteborg recipient (SE 41119)"
-            )
-            + " (ten nearest, context optionalservicepoint) with typeId "
+            f"connector from {origin}"
+            " (ten nearest, context optionalservicepoint) with typeId "
             f"{type_ids}: {outcome}"
         ),
         probe_note=TYPE_ID_NOTE,
@@ -416,7 +416,7 @@ def _empty(type_id: str) -> str:
     )
 
 
-RULED_SET = "4,6,24,25,37,38,44,46,54,61,2 (the ruled SERVICE_POINT_CODE_TYPE_IDS)"
+RULED_SET = "4,6,24,25,37,38,44,46,54,61,2 (the single SERVICE_POINT_CODE_TYPE_IDS set then ruled)"
 
 # The P9 typeId rounds: (run, case, capture stem, typeId filter, outcome) in
 # firing order, SE from the P9 booking recipient, then DK.
@@ -474,6 +474,57 @@ TYPE_ID_LOOKUPS: typing.Tuple[typing.Tuple[str, str, int, str, str], ...] = (
         "6,44,2 (the ruled set minus every id that drew a fault alone, 4 and 46 included)",
         "accepted, ten points: seven of typeId 44 (Pakkeshop), two of typeId 6 "
         "(Pakkeshop med salg), and one of typeId 2 (Parcel Box Location).",
+    ),
+    *(
+        (ROUND_NINE_FI_NO, f"{country}_{type_id}", stem, type_id, outcome)
+        for country, offset, accepted in (
+            ("fi", 0, {"38": "Hämtställe", "2": "Parcel Box Location"}),
+            ("no", 26, {"37": "Servicepartner", "2": "Parcel Box Location"}),
+        )
+        for stem, type_id, outcome in (
+            (
+                offset + 2 * index + 1,
+                type_id,
+                f"accepted, ten points of typeId {type_id} (typeName {accepted[type_id]})."
+                if type_id in accepted
+                else _refused(type_id, country.upper()),
+            )
+            for index, type_id in enumerate(
+                ("4", "6", "24", "25", "37", "38", "44", "46", "54", "61", "2")
+            )
+        )
+    ),
+    (
+        ROUND_NINE_FI_NO,
+        "fi_full",
+        23,
+        RULED_SET,
+        "refused with a single fault naming only the first invalid id, "
+        'invalidTypeId "Invalid typeId: 4 for countryCode: FI", no service points.',
+    ),
+    (
+        ROUND_NINE_FI_NO,
+        "fi_reduced",
+        25,
+        "38,2 (the ruled set minus every id refused alone)",
+        "accepted, ten points: seven of typeId 2 (Parcel Box Location) and "
+        "three of typeId 38 (Hämtställe).",
+    ),
+    (
+        ROUND_NINE_FI_NO,
+        "no_full",
+        49,
+        RULED_SET,
+        "refused with a single fault naming only the first invalid id, "
+        'invalidTypeId "Invalid typeId: 4 for countryCode: NO", no service points.',
+    ),
+    (
+        ROUND_NINE_FI_NO,
+        "no_reduced",
+        51,
+        "37,2 (the ruled set minus every id refused alone)",
+        "accepted, ten points: six of typeId 37 (Servicepartner) and "
+        "four of typeId 2 (Parcel Box Location).",
     ),
 )
 

@@ -5,7 +5,7 @@ created: 2026-12-07
 
 # PostNord service point typeId sandbox probe
 
-*Grounding the typeId filter of `postnord_service_point_code` resolution in test-mode truth: which ids of the ruled `SERVICE_POINT_CODE_TYPE_IDS` set the Service Points v5 nearest lookup accepts for SE and for DK.*
+*Grounding the typeId filter of `postnord_service_point_code` resolution in test-mode truth: which ids of the then-ruled single `SERVICE_POINT_CODE_TYPE_IDS` set the Service Points v5 nearest lookup accepts for SE, DK, FI, and NO.*
 *Repo-origin note, not ported from the fork: created 2026-12-07, evidencing the P9 typeId lookup round through the env-gated harness (segments in `sandbox_tests/postnord/test_p9_type_id_lookups.py`). Captures live under `$XDG_STATE_HOME/karrio-postnord/sandbox/` — `~/.local/state/karrio-postnord/sandbox/` at the default root — and are cited by run directory, file name, and sha256 only. Credentials are referenced by environment variable name only; no apikey, customer number, or application id value appears in this note.*
 
 ## Why the round ran
@@ -20,37 +20,44 @@ Since the connector's booking-time resolution sends the same query, every code-r
 The round ran through the same env-gated harness as P1–P8 (`sandbox_tests/`; method in [cn23-composition-sandbox-probe.md](cn23-composition-sandbox-probe.md)): `POSTNORD_SANDBOX=1` with the sandbox credentials, only `https://atapi2.postnord.com/`, and each segment fired once ever.
 Every segment is a Service Points v5 `nearest/byaddress` GET through the connector's `find_service_points`, with the resolution query's parameters (`numberOfServicePoints=10`, `context=optionalservicepoint`, the recipient's country, postal code, city, and street) and only `typeId` varied; none books, so none draws on the booking budget.
 Each address got three passes: each of the eleven ruled ids alone, the full ruled set `4,6,24,25,37,38,44,46,54,61,2`, and the ruled set minus every id that drew a fault alone.
-The SE segments (`p9_type_id_*`) anchor on the P9 booking recipient, Kungsgatan 10, 41119 Göteborg; the DK segments (`p9_type_id_dk_*`) on Vesterbrogade 10, 1620 København V.
-Both rounds are test mode; whether production answers the same is unverified.
+The SE segments (`p9_type_id_*`) anchor on the P9 booking recipient, Kungsgatan 10, 41119 Göteborg; the DK segments (`p9_type_id_dk_*`) on Vesterbrogade 10, 1620 København V; the FI segments (`p9_type_id_fi_*`) on Mannerheimintie 10, 00100 Helsinki; the NO segments (`p9_type_id_no_*`) on Karl Johans gate 10, 0154 Oslo.
+All rounds are test mode; whether production answers the same is unverified.
 
 ## Results
 
-| typeId | SE (Göteborg) | DK (København) |
-|---|---|---|
-| 4 | refused: `invalidTypeId` "Invalid typeId: 4 for countryCode: SE" | valid, empty: `API-400` "No service points found" |
-| 6 | refused: `invalidTypeId` | accepted, 10 × Pakkeshop med salg |
-| 24 | accepted, 1 × Postnord Inlämning | refused: `invalidTypeId` |
-| 25 | accepted, 10 × Postombud | refused: `invalidTypeId` |
-| 37 | refused: `invalidTypeId` | refused: `invalidTypeId` |
-| 38 | refused: `invalidTypeId` | refused: `invalidTypeId` |
-| 44 | refused: `invalidTypeId` | accepted, 10 × Pakkeshop |
-| 46 | refused: `invalidTypeId` | valid, empty: `API-400` "No service points found" |
-| 54 | accepted, 10 × Utlämningsställe | refused: `invalidTypeId` |
-| 61 | refused: `invalidTypeId` | refused: `invalidTypeId` |
-| 2 | accepted, 10 × Parcel Box Location | accepted, 10 × Parcel Box Location |
-| full ruled set | refused, one fault naming only typeId 4 | refused, one fault naming only typeId 24 |
-| reduced set | `24,25,54,2`: accepted, 6 × Parcel Box Location + 4 × Postombud | `6,44,2`: accepted, 7 × Pakkeshop + 2 × Pakkeshop med salg + 1 × Parcel Box Location |
+| typeId | SE (Göteborg) | DK (København) | FI (Helsinki) | NO (Oslo) |
+|---|---|---|---|---|
+| 4 | refused: `invalidTypeId` "Invalid typeId: 4 for countryCode: SE" | valid, empty: `API-400` "No service points found" | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 6 | refused: `invalidTypeId` | accepted, 10 × Pakkeshop med salg | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 24 | accepted, 1 × Postnord Inlämning | refused: `invalidTypeId` | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 25 | accepted, 10 × Postombud | refused: `invalidTypeId` | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 37 | refused: `invalidTypeId` | refused: `invalidTypeId` | refused: `invalidTypeId` | accepted, 10 × Servicepartner |
+| 38 | refused: `invalidTypeId` | refused: `invalidTypeId` | accepted, 10 × Hämtställe | refused: `invalidTypeId` |
+| 44 | refused: `invalidTypeId` | accepted, 10 × Pakkeshop | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 46 | refused: `invalidTypeId` | valid, empty: `API-400` "No service points found" | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 54 | accepted, 10 × Utlämningsställe | refused: `invalidTypeId` | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 61 | refused: `invalidTypeId` | refused: `invalidTypeId` | refused: `invalidTypeId` | refused: `invalidTypeId` |
+| 2 | accepted, 10 × Parcel Box Location | accepted, 10 × Parcel Box Location | accepted, 10 × Parcel Box Location | accepted, 10 × Parcel Box Location |
+| full ruled set | refused, one fault naming only typeId 4 | refused, one fault naming only typeId 24 | refused, one fault naming only typeId 4 | refused, one fault naming only typeId 4 |
+| reduced set | `24,25,54,2`: accepted, 6 × Parcel Box Location + 4 × Postombud | `6,44,2`: accepted, 7 × Pakkeshop + 2 × Pakkeshop med salg + 1 × Parcel Box Location | `38,2`: accepted, 7 × Parcel Box Location + 3 × Hämtställe | `37,2`: accepted, 6 × Servicepartner + 4 × Parcel Box Location |
 
 Every `invalidTypeId` message has the form "Invalid typeId: N for countryCode: CC" for the id and country sent.
 A refused set draws a single fault naming one id, so a refused full set says nothing about the ids after it.
-Every returned point's `type` object carries `groupTypeId`/`groupTypeName` (1 "Service agent" for 6, 24, 25, 44, 54; 2 "Service box" for 2), `typeId`, `typeName`, and `boxType`.
-typeIds 4 and 46 are valid for DK, unlike for SE, where neither is valid, but no point of either type exists near the Copenhagen address; no response in the round carries a point of typeId 4 or 46, so the responses give no type name for either.
-The filter is validated per country: no single id was accepted for both SE and DK except 2, and 37, 38, and 61 were refused for both.
+Every returned point's `type` object carries `groupTypeId`/`groupTypeName` (1 "Service agent" for 6, 24, 25, 37, 38, 44, 54; 2 "Service box" for 2), `typeId`, `typeName`, and `boxType`.
+typeIds 4 and 46 are valid for DK, unlike for SE, FI, and NO, where neither is valid, but no point of either type exists near the Copenhagen address; no response in the round carries a point of typeId 4 or 46, so the responses give no type name for either.
+The filter is validated per country: 2 is the only id accepted in all four countries, every other accepted id was accepted in one country only, and 61 was refused everywhere.
+The swagger's labels match the per-country acceptance: 25, 54, and 24 are listed as SE types, 6 and 44 as DK, 37 as Servicepoint (NOR), and 38 as Servicepoint (FIN) (Service Points V5 5.0.14, `typeId` parameter).
+
+## Outcome
+
+Per the user's rulings of 2026-12-07, `SERVICE_POINT_CODE_TYPE_IDS` became a per-country map of the ids each country accepted with pickup points: SE `25,54,2`, DK `6,44,2`, FI `38,2`, NO `37,2`.
+SE 24 is left out although accepted, because its one point is a drop-off counter ("Postnord Inlämning", swagger "Business Centre (SE)"), not a MyPack Collect pickup point; DK 4 and 46 are left out because they return no points.
+A recipient country outside the map is refused at build time; the design note ([integration/service-point-code-resolution.md](../integration/service-point-code-resolution.md)) records the rulings.
 
 ## Captures
 
-The SE round ran in run `20261207T134302Z` between 13:43:02 and 13:43:07 UTC, the DK round in run `20261207T134511Z` between 13:45:12 and 13:45:17 UTC.
-The 26 responses are committed as `tests/postnord/fixtures/sandbox/p9-type-id-<case>.response.json` (`<case>` the id, `full`, or `reduced`, prefixed `dk-` for DK), all byte-identical to their captures; the lookups return no printouts.
+The SE round ran in run `20261207T134302Z` between 13:43:02 and 13:43:07 UTC, the DK round in run `20261207T134511Z` between 13:45:12 and 13:45:17 UTC, and the FI and NO rounds in run `20261207T134808Z` between 13:48:09 and 13:48:16 UTC.
+The 52 responses are committed as `tests/postnord/fixtures/sandbox/p9-type-id-<case>.response.json` (`<case>` the id, `full`, or `reduced`, prefixed `dk-`, `fi-`, or `no-` outside SE), all byte-identical to their captures; the lookups return no printouts.
 
 | Run | File | sha256 |
 |---|---|---|
@@ -80,3 +87,29 @@ The 26 responses are committed as `tests/postnord/fixtures/sandbox/p9-type-id-<c
 | 20261207T134511Z | `021-p9_type_id_dk_2.response.parsed.json` | `b6de7e1767a326051197eb00ba717fa6f55f4e8362e9eb9313b17d86d46ba90a` |
 | 20261207T134511Z | `023-p9_type_id_dk_full.response.parsed.json` | `97be00286a8b3624dc9618abd1ca15c9885442d0290068da27af6da6118160c6` |
 | 20261207T134511Z | `025-p9_type_id_dk_reduced.response.parsed.json` | `d05f99796fed8517ab14b3e8590d94c85b08d05394eb2ddf0ee17e5e23d1ad3c` |
+| 20261207T134808Z | `001-p9_type_id_fi_4.response.parsed.json` | `c75694de05da9fc0075d9a19a26b668961790f0830941c7d743862298ea1215d` |
+| 20261207T134808Z | `003-p9_type_id_fi_6.response.parsed.json` | `47826be326f34e1695d219103e3a006ff524280cf56afb781f416b3d2c9a1341` |
+| 20261207T134808Z | `005-p9_type_id_fi_24.response.parsed.json` | `f55b3535a80daa798d105009135667c1f5f0b8ceae12091827ecac918f85dc59` |
+| 20261207T134808Z | `007-p9_type_id_fi_25.response.parsed.json` | `254bb4acdda43d6e0d0d4d963f8f527ac8230089dde4ff34654acb32d278e5c4` |
+| 20261207T134808Z | `009-p9_type_id_fi_37.response.parsed.json` | `771e0225c2583d194f197db9f530048a57e92233a024c3637314a37f5041c1f6` |
+| 20261207T134808Z | `011-p9_type_id_fi_38.response.parsed.json` | `98d12b27f3987ab69e00afe8e9c09a3071edb5c655e5ee720bd3b8e28541f1c3` |
+| 20261207T134808Z | `013-p9_type_id_fi_44.response.parsed.json` | `8dd52f9c841744e5db4bcf2a8efbcfaafc16a78a86fd3c8ea9054365a40f52f6` |
+| 20261207T134808Z | `015-p9_type_id_fi_46.response.parsed.json` | `328ccfdb6cf24bf308201038f021470bc25315ffd78816e61bcc0e72c7654341` |
+| 20261207T134808Z | `017-p9_type_id_fi_54.response.parsed.json` | `c0cca8a295964b33a2b36f93b89081e0cb626e06a74d2dd41500b847cf94cfda` |
+| 20261207T134808Z | `019-p9_type_id_fi_61.response.parsed.json` | `b48924d4964d8c63c2aa845ab402766e950ce34d83355d23e8a4d54e20398169` |
+| 20261207T134808Z | `021-p9_type_id_fi_2.response.parsed.json` | `7fdd809c142700ad72f191b6358316cd7e9252a203196ed971a8ecaf36a51bfc` |
+| 20261207T134808Z | `027-p9_type_id_no_4.response.parsed.json` | `5bad95be8a1ced1cb3902ffb5861336c1cac14c16f6a07dc040fdca2724393d8` |
+| 20261207T134808Z | `029-p9_type_id_no_6.response.parsed.json` | `a7dd7b8e1fca7d8070e194f75437b7c07cab26b223c0ee40d492a7eeba7181b2` |
+| 20261207T134808Z | `031-p9_type_id_no_24.response.parsed.json` | `7e757f861b7e4e893bff340f53a278fd41db4252e0b13e2d3e072debebcf6f03` |
+| 20261207T134808Z | `033-p9_type_id_no_25.response.parsed.json` | `51c8ec673283b8d71812e54832017e1a3927fb1438e67ed4629f87daf226b971` |
+| 20261207T134808Z | `035-p9_type_id_no_37.response.parsed.json` | `13cb85c38a6a89b83ca61e3ca9c9a97e009c736a93ce9a48207a7179cc5a4c2f` |
+| 20261207T134808Z | `037-p9_type_id_no_38.response.parsed.json` | `1c6d5d09bc857f254c880f8304d443ac8fd07aece98178fa9f9f6de530f63eb0` |
+| 20261207T134808Z | `039-p9_type_id_no_44.response.parsed.json` | `7537cf267ab0c6a62e14ae349cbb08c81a1cef1a414e691639e7670d7d1ed90f` |
+| 20261207T134808Z | `041-p9_type_id_no_46.response.parsed.json` | `8331f22772cc484292aa05a3792a24efaaf7c79308b4148aa842b565636e09e0` |
+| 20261207T134808Z | `043-p9_type_id_no_54.response.parsed.json` | `ee5461e1a5e0c47dc47ab9189d09bca98988bd32e35074c9f1842b5b32824cbe` |
+| 20261207T134808Z | `045-p9_type_id_no_61.response.parsed.json` | `869558370b92fe50bb519612c17adbb9f53fa6d9b230354cdea47f61252f664e` |
+| 20261207T134808Z | `047-p9_type_id_no_2.response.parsed.json` | `5be36561c091df42cd757d46cfd7fb9e98da0e073e77b45647501a83500b0d9f` |
+| 20261207T134808Z | `023-p9_type_id_fi_full.response.parsed.json` | `c75694de05da9fc0075d9a19a26b668961790f0830941c7d743862298ea1215d` |
+| 20261207T134808Z | `025-p9_type_id_fi_reduced.response.parsed.json` | `313e0201fda6f71d81a51bea22d277e195a7b60c118ee70507920e8d634d0add` |
+| 20261207T134808Z | `049-p9_type_id_no_full.response.parsed.json` | `5bad95be8a1ced1cb3902ffb5861336c1cac14c16f6a07dc040fdca2724393d8` |
+| 20261207T134808Z | `051-p9_type_id_no_reduced.response.parsed.json` | `09bff4302a8cf49a1936d9c31c68643da4b8980cbe643022d2a080680b656987` |

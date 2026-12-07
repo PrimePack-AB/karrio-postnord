@@ -1,0 +1,1115 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "NO",
+     "customerSupportPhoneNo": "+4722329022"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "Joker Skippergata Oslo",
+     "servicePointId": "50112788",
+     "pudoId": "NO78895",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 297,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Skippergata",
+      "streetNumber": "35",
+      "postalCode": "0154",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Skippergata",
+      "streetNumber": "35",
+      "postalCode": "0154",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.912992,
+       "longitude": 10.7495783
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0001",
+       "0015",
+       "0021",
+       "0025",
+       "0026",
+       "0034",
+       "0045",
+       "0048",
+       "0050",
+       "0051",
+       "0055",
+       "0081",
+       "0101",
+       "0102",
+       "0103",
+       "0104",
+       "0105",
+       "0106",
+       "0107",
+       "0109",
+       "0129",
+       "0130",
+       "0133",
+       "0134",
+       "0135",
+       "0137",
+       "0154",
+       "0155",
+       "0159",
+       "0161",
+       "0162",
+       "0164",
+       "0179",
+       "0180",
+       "0181"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.91299204279322,
+       "easting": 10.74957837943078,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "06:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "06:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "06:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "06:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "06:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "06:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Joker Akersgata",
+     "servicePointId": "50108356",
+     "pudoId": "NO79241",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 597,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Akersgata",
+      "streetNumber": "5",
+      "postalCode": "0158",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Akersgata",
+      "streetNumber": "5",
+      "postalCode": "0158",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9108734,
+       "longitude": 10.7389114
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0150",
+       "0151",
+       "0152",
+       "0153",
+       "0157",
+       "0158"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9108734284389,
+       "easting": 10.7389114203813,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Rema 1000 Christian Krohgsgate",
+     "servicePointId": "50139880",
+     "pudoId": "NO82430",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 736,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Christian Krohgs Gate",
+      "streetNumber": "1",
+      "postalCode": "0186",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Christian Krohgs Gate",
+      "streetNumber": "1",
+      "postalCode": "0186",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9140367,
+       "longitude": 10.7567878
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0028",
+       "0128",
+       "0182",
+       "0183",
+       "0184",
+       "0185",
+       "0186",
+       "0187",
+       "0188"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9140545572643,
+       "easting": 10.7567451006178,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Rema 1000 Fredensborgveien",
+     "servicePointId": "6376065",
+     "pudoId": "NO19989",
+     "routingCode": "ALF",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1131,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Fredensborgveien",
+      "streetNumber": "24B",
+      "postalCode": "0177",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Fredensborgveien",
+      "streetNumber": "24B",
+      "postalCode": "0177",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9188764,
+       "longitude": 10.7466109
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0177"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9188764859445,
+       "easting": 10.7466109165651,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Extra Trondheimsveien",
+     "servicePointId": "3754751",
+     "pudoId": "NO13100",
+     "routingCode": "ALF",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1168,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Trondheimsveien",
+      "streetNumber": "5A",
+      "postalCode": "0560",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Trondheimsveien",
+      "streetNumber": "5A",
+      "postalCode": "0560",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9181832,
+       "longitude": 10.7607134
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0506",
+       "0550",
+       "0551",
+       "0552",
+       "0559",
+       "0560",
+       "0561",
+       "0562"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9181793734501,
+       "easting": 10.7607492714612,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Rema 1000 Trelastgården",
+     "servicePointId": "50146992",
+     "pudoId": "NO83348",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1168,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Platous Gate",
+      "streetNumber": "31",
+      "postalCode": "0190",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Platous Gate",
+      "streetNumber": "31",
+      "postalCode": "0190",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9104848,
+       "longitude": 10.764505
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0190",
+       "0650"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9104782609425,
+       "easting": 10.76448203227628,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Joker Henrik Ibsens Gate",
+     "servicePointId": "50156595",
+     "pudoId": "NO84348",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1308,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Henrik Ibsens Gate",
+      "streetNumber": "36",
+      "postalCode": "0255",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Henrik Ibsens Gate",
+      "streetNumber": "36",
+      "postalCode": "0255",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9151651,
+       "longitude": 10.7257604
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0251",
+       "0254",
+       "0255",
+       "0256"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9151651126877,
+       "easting": 10.7257604714391,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:30",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:30",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:30",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:30",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:30",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Rema 1000 Vulkan",
+     "servicePointId": "50150135",
+     "pudoId": "NO83568",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1381,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Maridalsveien",
+      "streetNumber": "15",
+      "postalCode": "0178",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Maridalsveien",
+      "streetNumber": "15",
+      "postalCode": "0178",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9225847,
+       "longitude": 10.7509546
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0178"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.922584760618,
+       "easting": 10.7509546947259,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Coop Prix Ullevålsveien",
+     "servicePointId": "50136696",
+     "pudoId": "NO81643",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1391,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Pilestredet Park",
+      "streetNumber": "12A",
+      "postalCode": "0176",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Pilestredet Park",
+      "streetNumber": "12A",
+      "postalCode": "0176",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.921826,
+       "longitude": 10.7410445
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0131",
+       "0132",
+       "0165",
+       "0166",
+       "0172",
+       "0176"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.92214472001305,
+       "easting": 10.74092666774616,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Prix Sørenga",
+     "servicePointId": "3956315",
+     "pudoId": "NO16335",
+     "routingCode": "ALF",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1498,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Sørengkaia",
+      "streetNumber": "8",
+      "postalCode": "0194",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Sørengkaia",
+      "streetNumber": "8",
+      "postalCode": "0194",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9020381,
+       "longitude": 10.7550872
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "0191",
+       "0194"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9020381247225,
+       "easting": 10.7550872034289,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 37,
+      "typeName": "Servicepartner",
+      "boxType": null
+     }
+    }
+   ]
+  }
+ }
+}

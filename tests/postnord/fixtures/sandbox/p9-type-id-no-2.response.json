@@ -1,0 +1,1083 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "NO",
+     "customerSupportPhoneNo": "+4722329022"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "Pakkeautomat Oslo Sentralstasjon",
+     "servicePointId": "6412472",
+     "pudoId": "NO56825",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": "er plassert i nordenden ned to etasjer med rulletrappen ved Byporten og mot T-banen og Oslo City.",
+     "routeDistance": 508,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Jernbanetorget",
+      "streetNumber": "1",
+      "postalCode": "0154",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Jernbanetorget",
+      "streetNumber": "1",
+      "postalCode": "0154",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9108749,
+       "longitude": 10.7507366
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9120301672391,
+       "easting": 10.7536779800201,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "MyBox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord app"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Pakkeautomat Kiwi St.olavs Plass",
+     "servicePointId": "50090224",
+     "pudoId": "NO75878",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 962,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "St. Olavs Plass",
+      "streetNumber": "3",
+      "postalCode": "0165",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "St. Olavs Plass",
+      "streetNumber": "3",
+      "postalCode": "0165",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9179427,
+       "longitude": 10.7406086
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.91803893620894,
+       "easting": 10.74114436094277,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeautomat Hausmanns Gate 8",
+     "servicePointId": "2983096",
+     "pudoId": "NO75750",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 964,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Hausmanns Gate",
+      "streetNumber": "8J",
+      "postalCode": "0182",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Hausmanns Gate",
+      "streetNumber": "8J",
+      "postalCode": "0182",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9173162,
+       "longitude": 10.7552815
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9173709986292,
+       "easting": 10.7551066930696,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "00:00",
+        "openDay": "Monday",
+        "openTime": "23:59"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "00:00",
+        "openDay": "Tuesday",
+        "openTime": "23:59"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "00:00",
+        "openDay": "Wednesday",
+        "openTime": "23:59"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "00:00",
+        "openDay": "Thursday",
+        "openTime": "23:59"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "00:00",
+        "openDay": "Friday",
+        "openTime": "23:59"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "00:00",
+        "openDay": "Saturday",
+        "openTime": "23:59"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "00:00",
+        "openDay": "Sunday",
+        "openTime": "23:59"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeautomat Schweigaardsgate 39",
+     "servicePointId": "50019421",
+     "pudoId": "NO63369",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1243,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Schweigaards Gate",
+      "streetNumber": "39",
+      "postalCode": "0191",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Schweigaards Gate",
+      "streetNumber": "39",
+      "postalCode": "0191",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9092573,
+       "longitude": 10.7657578
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9091205265149,
+       "easting": 10.7660358161591,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeautomat Extra Grønlandsleiret",
+     "servicePointId": "6492953",
+     "pudoId": "NO58630",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": "står inne til venstre for inngangen",
+     "routeDistance": 1274,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Grønlandsleiret",
+      "streetNumber": "25",
+      "postalCode": "0190",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Grønlandsleiret",
+      "streetNumber": "25",
+      "postalCode": "0190",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9118286,
+       "longitude": 10.7660964
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9118601469803,
+       "easting": 10.766263985083,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Mybox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord app"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Pakkeautomat Via Vika",
+     "servicePointId": "50061456",
+     "pudoId": "NO72542",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": "Indoor",
+     "routeDistance": 1275,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Ruseløkkveien",
+      "streetNumber": "26",
+      "postalCode": "0251",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Ruseløkkveien",
+      "streetNumber": "26",
+      "postalCode": "0251",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9125586,
+       "longitude": 10.7269271
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9123381799414,
+       "easting": 10.7265223868148,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Mybox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord app"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Pakkeautomat Pilestredet 36",
+     "servicePointId": "50090653",
+     "pudoId": "NO75880",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1305,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Pilestredet",
+      "streetNumber": "36A",
+      "postalCode": "0166",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Pilestredet",
+      "streetNumber": "36A",
+      "postalCode": "0166",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9204823,
+       "longitude": 10.7353212
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.92068063425054,
+       "easting": 10.73494847232798,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeautomat Heimdalsgata",
+     "servicePointId": "6381206",
+     "pudoId": "NO56796",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1322,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Heimdalsgata",
+      "streetNumber": "10A",
+      "postalCode": "0561",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Heimdalsgata",
+      "streetNumber": "10A",
+      "postalCode": "0561",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9178581,
+       "longitude": 10.762587
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9178581985831,
+       "easting": 10.7625870518272,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeautomat Enerhauggata",
+     "servicePointId": "6373575",
+     "pudoId": "NO56471",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1453,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Enerhauggata",
+      "streetNumber": "1",
+      "postalCode": "0651",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Enerhauggata",
+      "streetNumber": "1",
+      "postalCode": "0651",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9133356,
+       "longitude": 10.7682513
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9133356481897,
+       "easting": 10.76825134421415,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeautomat Rema 1000 Vulkan",
+     "servicePointId": "50085638",
+     "pudoId": "NO75258",
+     "routingCode": "LAN",
+     "handlingOffice": null,
+     "locationDetail": "Indoor",
+     "routeDistance": 1465,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Maridalsveien",
+      "streetNumber": "15",
+      "postalCode": "0178",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "NO",
+      "city": "OSLO",
+      "streetName": "Maridalsveien",
+      "streetNumber": "15",
+      "postalCode": "0178",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 59.9225847,
+       "longitude": 10.7509546
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 59.9233405471517,
+       "easting": 10.7511898005451,
+       "countryCode": "NO"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "18:00",
+        "openDay": "Sunday",
+        "openTime": "12:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Mybox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord app"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

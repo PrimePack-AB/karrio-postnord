@@ -1,0 +1,1039 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "FI",
+     "customerSupportPhoneNo": "+358105728333"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "PostNord K-market Erottaja",
+     "servicePointId": "K972",
+     "pudoId": "FI51470",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 383,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Erottajankatu",
+      "streetNumber": "7",
+      "postalCode": "00130",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Erottajankatu",
+      "streetNumber": "7",
+      "postalCode": "00130",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.164891,
+       "longitude": 24.9440072
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "00130",
+       "00131",
+       "00150"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.164891,
+       "easting": 24.9440072,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord K-market Lönnrotinkatu",
+     "servicePointId": "L317",
+     "pudoId": "FI51483",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 392,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Lönnrotinkatu",
+      "streetNumber": "12",
+      "postalCode": "00120",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Lönnrotinkatu",
+      "streetNumber": "12",
+      "postalCode": "00120",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1655479,
+       "longitude": 24.9365761
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "00120",
+       "00121"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1655479,
+       "easting": 24.9365761,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "00:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "00:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "00:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "00:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "00:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "00:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord Pop-up Stockmann -1 Kerros",
+     "servicePointId": "2967680",
+     "pudoId": "FI85229",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Kerroksen -1 asiakaspalvelupisteen vieressä.",
+     "routeDistance": 691,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Aleksanterinkatu",
+      "streetNumber": "52",
+      "postalCode": "00100",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Aleksanterinkatu",
+      "streetNumber": "52",
+      "postalCode": "00100",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1686164,
+       "longitude": 24.942134
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "00100",
+       "00120",
+       "00130",
+       "00140",
+       "00150",
+       "00160",
+       "00170"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1686164,
+       "easting": 24.942134,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "20:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "20:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "20:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "20:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "20:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "19:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "18:00",
+        "openDay": "Sunday",
+        "openTime": "12:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord Gtc Cafe",
+     "servicePointId": "2696431",
+     "pudoId": "FI63044",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 880,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Ruoholahdenkatu",
+      "streetNumber": "8",
+      "postalCode": "00180",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Ruoholahdenkatu",
+      "streetNumber": "8",
+      "postalCode": "00180",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1657589,
+       "longitude": 24.9287944
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 60.1657589,
+       "easting": 24.9287944,
+       "countryCode": "FI"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:45",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:45",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord K-market Albertin Herkku",
+     "servicePointId": "K876",
+     "pudoId": "FI54726",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 929,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Albertinkatu",
+      "streetNumber": "15",
+      "postalCode": "00120",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Albertinkatu",
+      "streetNumber": "15",
+      "postalCode": "00120",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1616452,
+       "longitude": 24.9374336
+      }
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1616452,
+       "easting": 24.9374336,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord R-kioski Punavuori",
+     "servicePointId": "2634154",
+     "pudoId": "FI59284",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 945,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Fredrikinkatu",
+      "streetNumber": "12",
+      "postalCode": "00120",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Fredrikinkatu",
+      "streetNumber": "12",
+      "postalCode": "00120",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1609082,
+       "longitude": 24.9414446
+      }
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1609082,
+       "easting": 24.9414446,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "20:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord K-market Eerikinkatu",
+     "servicePointId": "L120",
+     "pudoId": "FI51473",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1093,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Eerikinkatu",
+      "streetNumber": "39",
+      "postalCode": "00180",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Eerikinkatu",
+      "streetNumber": "39",
+      "postalCode": "00180",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1644169,
+       "longitude": 24.9256887
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "00181",
+       "00221"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1644169,
+       "easting": 24.9256887,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "00:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "00:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "00:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "00:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "00:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "00:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "00:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord K-market Pohjoinen Rautatiekatu",
+     "servicePointId": "K144",
+     "pudoId": "FI51475",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1226,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Pohjoinen Rautatiekatu",
+      "streetNumber": "30",
+      "postalCode": "00100",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Pohjoinen Rautatiekatu",
+      "streetNumber": "30",
+      "postalCode": "00100",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1677936,
+       "longitude": 24.9227899
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "00102",
+       "00180"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1677936,
+       "easting": 24.9227899,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord K-market Katajanokka",
+     "servicePointId": "K184",
+     "pudoId": "FI51478",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1268,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Satamakatu",
+      "streetNumber": "3",
+      "postalCode": "00160",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Satamakatu",
+      "streetNumber": "3",
+      "postalCode": "00160",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1670193,
+       "longitude": 24.9625841
+      }
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1670193,
+       "easting": 24.9625841,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "06:30"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "PostNord K-market Etu-töölö",
+     "servicePointId": "L605",
+     "pudoId": "FI51481",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1289,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [
+       {
+        "name": "Parcel"
+       }
+      ],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Lapuankatu",
+      "streetNumber": "4",
+      "postalCode": "00100",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "FI",
+      "city": "HELSINKI",
+      "streetName": "Lapuankatu",
+      "streetNumber": "4",
+      "postalCode": "00100",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 60.1702943,
+       "longitude": 24.9230286
+      }
+     },
+     "coordinates": [
+      {
+       "countryCode": "FI",
+       "northing": 60.1702943,
+       "easting": 24.9230286,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 38,
+      "typeName": "Hämtställe",
+      "boxType": null
+     }
+    }
+   ]
+  }
+ }
+}
