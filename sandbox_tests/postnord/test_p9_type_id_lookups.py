@@ -8,8 +8,10 @@ send the same Service Points v5 nearest byaddress GET (ten nearest,
 context optionalservicepoint) with the typeId filter varied: each ruled id
 alone, the full ruled set, and the ruled set minus every id refused alone.
 The ``p9_type_id_*`` segments anchor on the Göteborg recipient the P9
-booking uses; the ``p9_type_id_dk_*`` segments repeat the round from a
-Copenhagen address, to see which ids the lookup accepts for DK. Each lookup
+booking uses; the ``p9_type_id_dk_*``, ``p9_type_id_fi_*``, and
+``p9_type_id_no_*`` segments repeat the round from a Copenhagen, a
+Helsinki, and an Oslo address, to see which ids the lookup accepts per
+country. Each lookup
 is its own one-shot segment; none books, so none draws on the booking
 budget. A reduced set fires only when at least one id was refused alone in
 the same run and some were accepted; otherwise it skips without burning
@@ -28,6 +30,8 @@ from . import harness, payloads
 
 SEGMENT_PREFIX = "p9_type_id"
 DK_PREFIX = f"{SEGMENT_PREFIX}_dk"
+FI_PREFIX = f"{SEGMENT_PREFIX}_fi"
+NO_PREFIX = f"{SEGMENT_PREFIX}_no"
 RULED_IDS: typing.Tuple[str, ...] = tuple(
     provider_units.SERVICE_POINT_CODE_TYPE_IDS.split(",")
 )
@@ -39,6 +43,26 @@ COPENHAGEN = {
     "person_name": "Test Receiver",
     "company_name": "Receiver ApS",
     "phone_number": "+4520123456",
+    "email": "receiver@example.com",
+}
+HELSINKI = {
+    "address_line1": "Mannerheimintie 10",
+    "city": "Helsinki",
+    "postal_code": "00100",
+    "country_code": "FI",
+    "person_name": "Test Receiver",
+    "company_name": "Receiver Oy",
+    "phone_number": "+358401234567",
+    "email": "receiver@example.com",
+}
+OSLO = {
+    "address_line1": "Karl Johans gate 10",
+    "city": "Oslo",
+    "postal_code": "0154",
+    "country_code": "NO",
+    "person_name": "Test Receiver",
+    "company_name": "Receiver AS",
+    "phone_number": "+4791234567",
     "email": "receiver@example.com",
 }
 
@@ -156,3 +180,21 @@ class TestSandboxP9TypeIdLookups(unittest.TestCase):
 
     def test_6_dk_ruled_set_minus_refused(self):
         self._ruled_set_minus_refused(DK_PREFIX, COPENHAGEN)
+
+    def test_7_fi_each_id_alone(self):
+        self._each_id_alone(FI_PREFIX, HELSINKI)
+
+    def test_8_fi_full_ruled_set(self):
+        self._lookup(f"{FI_PREFIX}_full", HELSINKI, RULED_IDS)
+
+    def test_9_fi_ruled_set_minus_refused(self):
+        self._ruled_set_minus_refused(FI_PREFIX, HELSINKI)
+
+    def test_a_no_each_id_alone(self):
+        self._each_id_alone(NO_PREFIX, OSLO)
+
+    def test_b_no_full_ruled_set(self):
+        self._lookup(f"{NO_PREFIX}_full", OSLO, RULED_IDS)
+
+    def test_c_no_ruled_set_minus_refused(self):
+        self._ruled_set_minus_refused(NO_PREFIX, OSLO)
