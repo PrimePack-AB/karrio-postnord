@@ -73,9 +73,11 @@ def parse_service_points_response(
     """Parse a Service Points v5 response into normalized point dicts + Messages.
 
     The response wraps a ``servicePointInformationResponse`` carrying both the
-    ``servicePoints`` list and, on failure, a ``compositeFault`` (handled by the
-    shared error parser). Each point is normalized defensively, omitting missing
-    keys via ``lib`` guarded access.
+    ``servicePoints`` list and, on failure, a ``compositeFault``; a key not
+    authorized for the Service Points product instead gets the API-gateway
+    envelope (``{"error": {"status_code": 403, ...}}``) at the top level. Both
+    go through the shared error parser. Each point is normalized defensively,
+    omitting missing keys via ``lib`` guarded access.
     """
     response = _response.deserialize()
     information = response.get("servicePointInformationResponse") or {}
@@ -84,7 +86,7 @@ def parse_service_points_response(
         _normalize_service_point(point)
         for point in (information.get("servicePoints") or [])
     ]
-    messages = error.parse_error_response(information, settings)
+    messages = error.parse_error_response([information, response], settings)
 
     return points, messages
 

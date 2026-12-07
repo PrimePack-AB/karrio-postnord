@@ -1,11 +1,13 @@
 """PostNord service points tests (connector-local capability)."""
 
+import typing
 import unittest
 from unittest.mock import patch
 from .fixture import gateway
 
 import karrio.lib as lib
 import karrio.providers.postnord.service_points as service_points
+import karrio.providers.postnord.utils as provider_utils
 
 
 class TestPostNordServicePoints(unittest.TestCase):
@@ -91,6 +93,17 @@ class TestPostNordServicePoints(unittest.TestCase):
                 gateway.proxy.find_service_points(request), gateway.settings
             )
             self.assertListEqual(lib.to_dict(parsed), ParsedErrorResponse)
+
+    def test_parse_gateway_forbidden_response(self):
+        # The gateway envelope sits at the top level, outside the
+        # servicePointInformationResponse wrapper, and yields no points.
+        settings = typing.cast(provider_utils.Settings, gateway.settings)
+        with patch("karrio.mappers.postnord.proxy.lib.request") as mock:
+            mock.return_value = ForbiddenResponse
+            request = service_points.service_points_request(SearchParams, settings)
+            response = typing.cast(typing.Any, gateway.proxy).find_service_points(request)
+            parsed = service_points.parse_service_points_response(response, settings)
+        self.assertEqual(lib.to_dict(parsed), ParsedForbiddenResponse)
 
 
 if __name__ == "__main__":
@@ -292,6 +305,30 @@ ParsedErrorResponse = [
             "code": "API-005",
             "message": "Missing parameter",
             "details": {"params": {"countryCode": "null"}},
+        }
+    ],
+]
+
+# The API-gateway envelope a key unauthorized for the Service Points product
+# answers with (each PostNord API is separately authorized).
+ForbiddenResponse = """{
+  "error": {
+    "status_code": 403,
+    "error_type": "Forbidden",
+    "message": "Invalid API Key"
+  }
+}"""
+
+ParsedForbiddenResponse = [
+    [],
+    [
+        {
+            "carrier_id": "postnord",
+            "carrier_name": "postnord",
+            "code": "Forbidden",
+            "level": "error",
+            "message": "Invalid API Key: the PostNord API key is not authorized for this service/product",
+            "details": {"status_code": 403},
         }
     ],
 ]

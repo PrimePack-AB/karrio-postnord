@@ -243,9 +243,11 @@ class Proxy(proxy.Proxy):
             lib.Deserializable(body, lib.identity), self.settings
         )
         if lookup_messages:
-            return _fault_response(information)
-        if provider_error.parse_error_response(body, self.settings):
-            return _fault_response(body)
+            return _fault_response(
+                information
+                if provider_error.parse_error_response(information, self.settings)
+                else body
+            )
 
         point = provider_service_points.match_service_point_code(
             points, resolution["code"]
