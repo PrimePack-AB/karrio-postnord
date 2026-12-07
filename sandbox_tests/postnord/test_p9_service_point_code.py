@@ -68,7 +68,7 @@ def nearest_point_id(gateway) -> str:
     budget-free GET so the segment needs no externally sourced point id.
     """
     request = service_points.service_point_resolution_request(
-        payloads.GOTHENBURG, gateway.settings
+        lib.to_object(models.Address, payloads.GOTHENBURG), gateway.settings
     )
     points, messages = service_points.parse_service_points_response(
         gateway.proxy.find_service_points(request), gateway.settings
