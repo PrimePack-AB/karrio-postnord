@@ -243,3 +243,9 @@ Sandbox verification is one booking against a resolved real point, run deliberat
 The change is additive: without the new option, every code path behaves exactly as before.
 No schema, mapper, settings, or connection-config change is involved.
 Rollback is reverting the branch; no data or persisted shipments are affected.
+
+## Amendment 2026-12-07: per-country typeId sets
+
+The window ruling's single typeId set `4,6,24,25,37,38,44,46,54,61,2` is superseded.
+Service Points v5 validates `typeId` per country and refused that set whole in test mode for SE, DK, FI, and NO, so the 2026-12-07 rulings replace it with a per-country map of the ids each country accepted with pickup points (SE `25,54,2`, DK `6,44,2`, FI `38,2`, NO `37,2`) and refuse a recipient country outside the map at build time.
+The rulings, the evidence, and the fixtures are recorded in the design note ([docs/notes/integration/service-point-code-resolution.md](../docs/notes/integration/service-point-code-resolution.md), "Amendment 2026-12-07"); the window size, context, gate service, and the rest of the design stand.
