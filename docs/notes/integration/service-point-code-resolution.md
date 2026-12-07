@@ -47,11 +47,13 @@ The rulings behind the design (product owner, 2026-11-20):
 ## Evidence status
 
 The offline suite covers the resolution end to end against mocked carrier calls; the wire-equality test pins the rebuilt booking body to the six-option form byte for byte (minus `messageDate`).
-The live sandbox verification — sandbox probe P9, `sandbox_tests/postnord/test_p9_service_point_code.py` — books one code-resolved 19 shipment whose code is the nearest point to the recipient, taken from the same budget-free lookup the connector runs; it has not booked.
-Its 2026-12-07 attempt stopped at that pre-lookup, before any budget or marker was taken: test mode refused the ruled typeId set for SE with `invalidTypeId` "Invalid typeId: 4 for countryCode: SE", and the connector's resolution sends the same query, so in test mode every code-resolved SE booking stops at the lookup.
+The live sandbox verification — sandbox probe P9, `sandbox_tests/postnord/test_p9_service_point_code.py` — books one code-resolved 19 shipment whose code is the nearest point to the recipient, taken from the same budget-free lookup the connector runs.
+Its first 2026-12-07 attempt stopped at that pre-lookup, before any budget or marker was taken: test mode refused the ruled typeId set for SE with `invalidTypeId` "Invalid typeId: 4 for countryCode: SE", and the connector's resolution sends the same query, so in test mode every code-resolved SE booking stops at the lookup.
 The typeId lookup round that followed ([sandbox/service-point-type-id-sandbox-probe.md](../sandbox/service-point-type-id-sandbox-probe.md); fixtures `tests/postnord/fixtures/sandbox/p9-type-id-*.response.json`, test mode) found the filter validated per country: of the ruled ids, SE accepts only 24, 25, 54, and 2, and DK accepts 6, 44, and 2, takes 4 and 46 as valid but finds no such points near Copenhagen, and refuses the rest; a set containing any refused id is refused whole.
-The same round from Helsinki and Oslo found FI accepting only 38 and 2 and NO only 37 and 2; the rulings that followed are the amendment below, and the P9 booking is to fire once after them.
-Per the repo's evidence rules, any sandbox claim about the resolution on a published page must wait for the committed redacted fixture that probe produces; until then the published README entries describe the offline-pinned behavior only.
+The same round from Helsinki and Oslo found FI accepting only 38 and 2 and NO only 37 and 2; the rulings that followed are the amendment below.
+On the per-country sets P9 then fired once and was accepted (test mode; `tests/postnord/fixtures/sandbox/p9-service-point-code.response.json`, recorded in [sandbox/service-point-type-id-sandbox-probe.md](../sandbox/service-point-type-id-sandbox-probe.md) "P9 booking"): the connector resolved code `233274`, the nearest point to the Göteborg recipient, through the SE set `25,54,2` and booked MyPack Collect (19) with it as `deliveryParty` (`partyIdType` `"156"`) and `A3` plus `A7`, drawing `printoutComposition` `{label: 1}` and the log-mode SAE-BR-25062401 fault P8 also drew.
+The resolution is evidenced for SE only; DK, FI, and NO rest on their lookup fixtures, with no booking.
+Per the repo's evidence rules, the README's sandbox claims about the resolution cite these committed fixtures and say inline that they are test mode.
 
 ## Amendment 2026-12-07: per-country type id sets
 

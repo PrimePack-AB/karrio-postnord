@@ -175,7 +175,7 @@ The lookup's `typeId` filter is set per recipient country, because Service Point
 | FI | `38,2` | Hämtställe, Parcel Box Location |
 | NO | `37,2` | Servicepartner, Parcel Box Location |
 
-SE type 24 ("Postnord Inlämning", a drop-off counter) is accepted by the lookup but left out. A recipient in any other country refuses the code at build time with a field error naming the option and the country; the six explicit options still book to a point there.
+SE type 24 ("Postnord Inlämning", a drop-off counter) is accepted by the lookup but left out. A code-resolved MyPack Collect booking to an SE recipient was accepted in test mode, booked with the resolved point as `deliveryParty` and `A7` (`tests/postnord/fixtures/sandbox/p9-service-point-code.response.json`); DK, FI, and NO resolution rests on their test-mode lookups only. A recipient in any other country refuses the code at build time with a field error naming the option and the country; the six explicit options still book to a point there.
 
 ## Customs declarations
 
