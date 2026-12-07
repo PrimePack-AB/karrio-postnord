@@ -33,7 +33,7 @@ postnord_brev = "karrio.plugins.postnord_brev:METADATA"
 
 [tool.primepack]
 # The Joaqim/karrio fork snapshot tag each release is tested against.
-karrio-ref = "snapshot-2026.10.23.2"
+karrio-ref = "snapshot-2026.12.07.1"
 
 [tool.setuptools]
 zip-safe = false
