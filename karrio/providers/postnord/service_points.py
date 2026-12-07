@@ -96,8 +96,10 @@ def service_point_resolution_request(
 ) -> lib.Serializable:
     """Build the booking-time nearest query for ``postnord_service_point_code``.
 
-    The lookup anchors on the recipient address with the checkout-recommended
-    filter set (see the ``SERVICE_POINT_CODE_*`` constants): a karrio address
+    The lookup anchors on the recipient address with the recipient
+    country's typeId set (``SERVICE_POINT_CODE_TYPE_IDS``; the booking build
+    refuses a country without one, so the lookup is never sent for it) and
+    the other ``SERVICE_POINT_CODE_*`` constants: a karrio address
     carries one street line, sent as ``streetName``; the spec makes the street
     optional, so an address without one still runs the lookup on postal code
     and city.
@@ -109,7 +111,7 @@ def service_point_resolution_request(
             city=recipient.city,
             street_name=recipient.address_line1,
             number_of_points=provider_units.SERVICE_POINT_CODE_WINDOW_SIZE,
-            type_id=provider_units.SERVICE_POINT_CODE_TYPE_IDS,
+            type_id=provider_units.SERVICE_POINT_CODE_TYPE_IDS[recipient.country_code],
             context=provider_units.SERVICE_POINT_CODE_CONTEXT,
         ),
         settings,

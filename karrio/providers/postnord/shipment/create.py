@@ -996,7 +996,9 @@ def shipment_request(
     service_point_code = lib.identity(
         str(options.postnord_service_point_code.state or "").strip() or None
     )
-    code_error = _service_point_code_error(service_point_code, options, service)
+    code_error = _service_point_code_error(
+        service_point_code, options, service, recipient.country_code
+    )
     if code_error:
         raise lib.exceptions.FieldError(code_error)
 
@@ -1449,13 +1451,15 @@ def _service_point_code_error(
     service_point_code: typing.Optional[str],
     options,
     service: typing.Optional[str],
+    recipient_country: typing.Optional[str],
 ) -> typing.Optional[dict]:
     """The field errors an unusable ``postnord_service_point_code`` refuses with.
 
-    The code cannot ride beside the explicit detail options, and only MyPack
-    Collect (19) offers the resolution; either violation names the code
-    option and the offending keys. Returns None when the code is absent or
-    usable, leaving the explicit-options path untouched.
+    The code cannot ride beside the explicit detail options, only MyPack
+    Collect (19) offers the resolution, and only a recipient country with a
+    confirmed lookup typeId set can be resolved; each violation names the
+    code option and the offending keys or country. Returns None when the
+    code is absent or usable, leaving the explicit-options path untouched.
     """
     if not service_point_code:
         return None
@@ -1486,6 +1490,15 @@ def _service_point_code_error(
                 f"the service point code books only with MyPack Collect "
                 f"(service {provider_units.SERVICE_POINT_CODE_SERVICE}); "
                 f"this shipment books {service}"
+            )
+        }
+
+    if recipient_country not in provider_units.SERVICE_POINT_CODE_TYPE_IDS:
+        return {
+            "options.postnord_service_point_code": (
+                "the service point code resolves only for recipients in "
+                f"{', '.join(provider_units.SERVICE_POINT_CODE_TYPE_IDS)}; "
+                f"this shipment's recipient country is {recipient_country}"
             )
         }
 

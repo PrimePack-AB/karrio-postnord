@@ -1,5 +1,6 @@
 import re
 import typing
+import types
 import karrio.lib as lib
 import karrio.core.units as units
 import karrio.core.models as models
@@ -887,17 +888,27 @@ class ServicePointContext(lib.StrEnum):
 
 
 # Booking-time service point code resolution (postnord_service_point_code).
-# The implicit lookup anchors on the recipient address with the Service
-# Points v5 checkout-recommended filter set (context optionalservicepoint;
-# optional service points plus parcel boxes, excluding collect-in-store 51
-# and early collect 73) and resolves the code only against the ten nearest
+# The implicit lookup anchors on the recipient address (context
+# optionalservicepoint) and resolves the code only against the ten nearest
 # points — a farther deliberate choice books through the six explicit
 # options. The gate is the product the addon model belongs to: MyPack
 # Collect (19), whose official sample pairs the chosen point with A7.
 SERVICE_POINT_CODE_SERVICE = ShippingService.postnord_mypack_collect.value
 SERVICE_POINT_CODE_WINDOW_SIZE = 10
 SERVICE_POINT_CODE_CONTEXT = ServicePointContext.optional_service_point.value
-SERVICE_POINT_CODE_TYPE_IDS = "4,6,24,25,37,38,44,46,54,61,2"
+# The lookup's typeId filter per recipient country. Service Points v5
+# validates typeId per country and refuses the whole query when any id is
+# invalid for it, so each set holds only ids PostNord accepts for that
+# country and that return pickup points; a country absent here is refused
+# at build time rather than sent a set it may reject.
+SERVICE_POINT_CODE_TYPE_IDS: typing.Mapping[str, str] = types.MappingProxyType(
+    {
+        "SE": "25,54,2",
+        "DK": "6,44,2",
+        "FI": "38,2",
+        "NO": "37,2",
+    }
+)
 SERVICE_POINT_CODE_NOT_FOUND = "SERVICE_POINT_CODE_NOT_FOUND"
 
 

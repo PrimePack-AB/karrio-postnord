@@ -1,8 +1,9 @@
 """Sandbox segments ``p9_type_id_*``: the resolution lookup per typeId, lookups only.
 
 The first P9 run was refused before booking: the booking-time nearest
-lookup ``postnord_service_point_code`` runs (``SERVICE_POINT_CODE_TYPE_IDS``,
-the swagger's recommended optionalservicepoint set) answered
+lookup ``postnord_service_point_code`` ran (then the single
+``SERVICE_POINT_CODE_TYPE_IDS`` set ``RULED_IDS``, the swagger's
+recommended optionalservicepoint set) answered
 ``invalidTypeId`` "Invalid typeId: 4 for countryCode: SE". These segments
 send the same Service Points v5 nearest byaddress GET (ten nearest,
 context optionalservicepoint) with the typeId filter varied: each ruled id
@@ -32,8 +33,8 @@ SEGMENT_PREFIX = "p9_type_id"
 DK_PREFIX = f"{SEGMENT_PREFIX}_dk"
 FI_PREFIX = f"{SEGMENT_PREFIX}_fi"
 NO_PREFIX = f"{SEGMENT_PREFIX}_no"
-RULED_IDS: typing.Tuple[str, ...] = tuple(
-    provider_units.SERVICE_POINT_CODE_TYPE_IDS.split(",")
+RULED_IDS: typing.Tuple[str, ...] = (
+    "4", "6", "24", "25", "37", "38", "44", "46", "54", "61", "2"
 )
 COPENHAGEN = {
     "address_line1": "Vesterbrogade 10",

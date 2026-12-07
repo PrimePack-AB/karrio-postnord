@@ -18,6 +18,8 @@ import karrio.sdk as karrio
 import karrio.lib as lib
 import karrio.core.models as models
 
+import karrio.providers.postnord.service_points as service_points
+
 from .fixture import gateway
 
 
@@ -261,6 +263,49 @@ class TestPostNordServicePointCodeRequest(unittest.TestCase):
         self.assertEqual(set(messages[0].details), {"options.postnord_service_point_code"})
         self.assertIn("19", messages[0].details["options.postnord_service_point_code"])
 
+    def test_create_shipment_request_code_unmapped_recipient_country(self):
+        # A recipient country without a confirmed lookup typeId set refuses at
+        # build time, naming the option and the country; no lookup is sent.
+        payload = {
+            **BASE_SHIPMENT_PAYLOAD,
+            "recipient": {**BASE_SHIPMENT_PAYLOAD["recipient"], "country_code": "DE"},
+            "options": CODE_OPTIONS,
+        }
+        with patch("karrio.mappers.postnord.proxy.lib.request") as mock:
+            mock.return_value = "{}"
+            shipment, messages = (
+                karrio.Shipment.create(models.ShipmentRequest(**payload))
+                .from_(gateway)
+                .parse()
+            )
+            mock.assert_not_called()
+        self.assertIsNone(shipment)
+        self.assertEqual(len(messages), 1)
+        self.assertEqual(messages[0].code, "SHIPPING_SDK_FIELD_ERROR")
+        self.assertEqual(set(messages[0].details), {"options.postnord_service_point_code"})
+        self.assertIn("DE", messages[0].details["options.postnord_service_point_code"])
+
+    def test_resolution_lookup_carries_the_recipient_countrys_type_ids(self):
+        # The sets PostNord's test mode accepted per country with pickup
+        # points (tests/postnord/fixtures/sandbox/p9-type-id-*.response.json).
+        expected = {"SE": "25,54,2", "DK": "6,44,2", "FI": "38,2", "NO": "37,2"}
+        for country, type_ids in expected.items():
+            with self.subTest(country=country):
+                request = service_points.service_point_resolution_request(
+                    models.Address(
+                        country_code=country,
+                        postal_code="12345",
+                        city="City",
+                        address_line1="Street 1",
+                    ),
+                    typing.cast(typing.Any, gateway.settings),
+                )
+                query = typing.cast(
+                    typing.Dict[str, typing.Any], request.serialize()
+                )
+                self.assertEqual(query["countryCode"], country)
+                self.assertEqual(query["typeId"], type_ids)
+
 
 class TestPostNordServicePointCodeResolution(unittest.TestCase):
     def setUp(self):
@@ -304,7 +349,7 @@ class TestPostNordServicePointCodeResolution(unittest.TestCase):
                 "streetName": ["Terminalvagen 24"],
                 "numberOfServicePoints": ["10"],
                 "context": ["optionalservicepoint"],
-                "typeId": ["4,6,24,25,37,38,44,46,54,61,2"],
+                "typeId": ["25,54,2"],
             },
         )
 
