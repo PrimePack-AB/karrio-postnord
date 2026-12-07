@@ -1,0 +1,1331 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "SE",
+     "customerSupportPhoneNo": "+46771333310"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "My Way Karamellbyrån",
+     "servicePointId": "233291",
+     "pudoId": "SE21916",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1860,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnéplatsen",
+      "streetNumber": "10",
+      "postalCode": "41310",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnéplatsen",
+      "streetNumber": "10",
+      "postalCode": "41310",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6896664,
+       "longitude": 11.9524336
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41314"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6896664,
+       "easting": 11.9524336,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "20:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "20:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "20:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "20:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "20:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "15:00",
+        "openDay": "Saturday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "15:00",
+        "openDay": "Sunday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Ankargatan Livs",
+     "servicePointId": "238586",
+     "pudoId": "SE22063",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 2517,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Ankargatan",
+      "streetNumber": "20",
+      "postalCode": "41461",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Ankargatan",
+      "streetNumber": "20",
+      "postalCode": "41461",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6936034,
+       "longitude": 11.9277143
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41461",
+       "41467"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6936034,
+       "easting": 11.9277143,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "7-eleven Berzeliigatan",
+     "servicePointId": "230161",
+     "pudoId": "SE21636",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 2825,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Berzeliigatan",
+      "streetNumber": "19",
+      "postalCode": "41253",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Berzeliigatan",
+      "streetNumber": "19",
+      "postalCode": "41253",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6990768,
+       "longitude": 11.9839851
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41253"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6990768,
+       "easting": 11.9839851,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Eklanda Livs",
+     "servicePointId": "230471",
+     "pudoId": "SE21957",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3252,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Eklandagatan",
+      "streetNumber": "23",
+      "postalCode": "41282",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Eklandagatan",
+      "streetNumber": "23",
+      "postalCode": "41282",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6927362,
+       "longitude": 11.9867684
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41280",
+       "41282"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6927362,
+       "easting": 11.9867684,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "All-gott",
+     "servicePointId": "233283",
+     "pudoId": "SE22050",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3303,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Doktor Fries Torg",
+      "streetNumber": "3",
+      "postalCode": "41323",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Doktor Fries Torg",
+      "streetNumber": "3",
+      "postalCode": "41323",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6838249,
+       "longitude": 11.9720335
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41321",
+       "41322",
+       "41325"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 57.6838249,
+       "easting": 11.9720335,
+       "countryCode": "SE"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "20:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "20:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "20:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "20:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "20:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "19:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "19:00",
+        "openDay": "Sunday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Tobakslandet",
+     "servicePointId": "238580",
+     "pudoId": "SE21936",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3450,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Kungsladugårdsgatan",
+      "streetNumber": "6",
+      "postalCode": "41470",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Kungsladugårdsgatan",
+      "streetNumber": "6",
+      "postalCode": "41470",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.686553,
+       "longitude": 11.9229247
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41468"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.686553,
+       "easting": 11.9229247,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "20:00",
+        "openDay": "Sunday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "7-eleven Slottsskogsgatan",
+     "servicePointId": "238569",
+     "pudoId": "SE21613",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3464,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Slottsskogsgatan",
+      "streetNumber": "46",
+      "postalCode": "41470",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Slottsskogsgatan",
+      "streetNumber": "46",
+      "postalCode": "41470",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6873818,
+       "longitude": 11.9216906
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41470"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6873818,
+       "easting": 11.9216906,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:00",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:00",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Johanneberg Servicebutik",
+     "servicePointId": "230182",
+     "pudoId": "SE21779",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3472,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Viktor Rydbergsgatan",
+      "streetNumber": "56",
+      "postalCode": "41281",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Viktor Rydbergsgatan",
+      "streetNumber": "56",
+      "postalCode": "41281",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6884044,
+       "longitude": 11.9848599
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41258",
+       "41260",
+       "41281"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6884044,
+       "easting": 11.9848599,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Olskrokens Spel Och Tobak",
+     "servicePointId": "242286",
+     "pudoId": "SE22040",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3508,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Olskrokstorget",
+      "streetNumber": "2",
+      "postalCode": "41665",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Olskrokstorget",
+      "streetNumber": "2",
+      "postalCode": "41665",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.714923,
+       "longitude": 11.9983823
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41660",
+       "41661",
+       "41662"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.714923,
+       "easting": 11.9983823,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "20:00",
+        "openDay": "Monday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "20:00",
+        "openDay": "Tuesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "20:00",
+        "openDay": "Wednesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "20:00",
+        "openDay": "Thursday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "20:00",
+        "openDay": "Friday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "20:00",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "18:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Direkten Mölndalsvägen",
+     "servicePointId": "230473",
+     "pudoId": "SE81681",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3666,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Mölndalsvägen",
+      "streetNumber": "1",
+      "postalCode": "41263",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Mölndalsvägen",
+      "streetNumber": "1",
+      "postalCode": "41263",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6910899,
+       "longitude": 11.9920127
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41263",
+       "41264"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6910899,
+       "easting": 11.9920127,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 54,
+      "typeName": "Utlämningsställe",
+      "boxType": null
+     }
+    }
+   ]
+  }
+ }
+}

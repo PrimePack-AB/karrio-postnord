@@ -1,0 +1,2273 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "DK",
+     "customerSupportPhoneNo": "+4570111230"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "Pakkeshop Føtex Vesterbrogade",
+     "servicePointId": "1503",
+     "pudoId": "DK01503",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 607,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "74",
+      "postalCode": "1620",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "74",
+      "postalCode": "1620",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.672828,
+       "longitude": 12.551497
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1050",
+       "1051",
+       "1052",
+       "1053",
+       "1054",
+       "1055",
+       "1056",
+       "1057",
+       "1058",
+       "1059",
+       "1060",
+       "1061",
+       "1062",
+       "1063",
+       "1064",
+       "1065",
+       "1066",
+       "1067",
+       "1068",
+       "1069",
+       "1070",
+       "1071",
+       "1072",
+       "1073",
+       "1074",
+       "1100",
+       "1101",
+       "1102",
+       "1103",
+       "1104",
+       "1105",
+       "1106",
+       "1107",
+       "1110",
+       "1111",
+       "1112",
+       "1113",
+       "1114",
+       "1115",
+       "1116",
+       "1117",
+       "1118",
+       "1119",
+       "1120",
+       "1121",
+       "1122",
+       "1123",
+       "1124",
+       "1125",
+       "1126",
+       "1127",
+       "1128",
+       "1129",
+       "1130",
+       "1131",
+       "1150",
+       "1151",
+       "1152",
+       "1153",
+       "1154",
+       "1155",
+       "1156",
+       "1157",
+       "1158",
+       "1159",
+       "1160",
+       "1161",
+       "1162",
+       "1164",
+       "1165",
+       "1166",
+       "1167",
+       "1168",
+       "1169",
+       "1170",
+       "1171",
+       "1172",
+       "1173",
+       "1174",
+       "1175",
+       "1200",
+       "1201",
+       "1202",
+       "1203",
+       "1204",
+       "1205",
+       "1206",
+       "1207",
+       "1208",
+       "1209",
+       "1210",
+       "1211",
+       "1212",
+       "1213",
+       "1214",
+       "1215",
+       "1216",
+       "1218",
+       "1219",
+       "1220",
+       "1221",
+       "1250",
+       "1251",
+       "1252",
+       "1253",
+       "1254",
+       "1255",
+       "1256",
+       "1257",
+       "1259",
+       "1260",
+       "1261",
+       "1263",
+       "1264",
+       "1265",
+       "1266",
+       "1267",
+       "1268",
+       "1270",
+       "1271",
+       "1300",
+       "1301",
+       "1302",
+       "1303",
+       "1304",
+       "1306",
+       "1307",
+       "1308",
+       "1309",
+       "1310",
+       "1311",
+       "1312",
+       "1313",
+       "1314",
+       "1315",
+       "1316",
+       "1317",
+       "1318",
+       "1319",
+       "1320",
+       "1321",
+       "1322",
+       "1323",
+       "1324",
+       "1325",
+       "1326",
+       "1327",
+       "1328",
+       "1329",
+       "1350",
+       "1352",
+       "1353",
+       "1354",
+       "1355",
+       "1356",
+       "1357",
+       "1358",
+       "1359",
+       "1360",
+       "1361",
+       "1362",
+       "1363",
+       "1364",
+       "1365",
+       "1366",
+       "1367",
+       "1368",
+       "1369",
+       "1370",
+       "1371",
+       "1400",
+       "1401",
+       "1402",
+       "1403",
+       "1406",
+       "1407",
+       "1408",
+       "1409",
+       "1410",
+       "1411",
+       "1412",
+       "1413",
+       "1414",
+       "1415",
+       "1416",
+       "1417",
+       "1418",
+       "1419",
+       "1420",
+       "1421",
+       "1422",
+       "1423",
+       "1424",
+       "1425",
+       "1426",
+       "1427",
+       "1428",
+       "1429",
+       "1430",
+       "1432",
+       "1433",
+       "1434",
+       "1435",
+       "1436",
+       "1437",
+       "1438",
+       "1439",
+       "1440",
+       "1441",
+       "1450",
+       "1451",
+       "1452",
+       "1453",
+       "1454",
+       "1455",
+       "1456",
+       "1457",
+       "1458",
+       "1459",
+       "1460",
+       "1461",
+       "1462",
+       "1463",
+       "1464",
+       "1465",
+       "1466",
+       "1467",
+       "1468",
+       "1470",
+       "1471",
+       "1472",
+       "1473",
+       "1620",
+       "1790",
+       "1820"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.672828,
+       "easting": 12.551497,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Drugstore",
+     "servicePointId": "1460",
+     "pudoId": "DK01460",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 847,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Mikkel Bryggers Gade",
+      "streetNumber": "10",
+      "postalCode": "1460",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Mikkel Bryggers Gade",
+      "streetNumber": "10",
+      "postalCode": "1460",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.67635,
+       "longitude": 12.571246
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1000",
+       "1050",
+       "1051",
+       "1052",
+       "1053",
+       "1054",
+       "1055",
+       "1056",
+       "1057",
+       "1058",
+       "1059",
+       "1060",
+       "1061",
+       "1062",
+       "1063",
+       "1064",
+       "1065",
+       "1066",
+       "1067",
+       "1068",
+       "1069",
+       "1070",
+       "1071",
+       "1072",
+       "1073",
+       "1074",
+       "1100",
+       "1101",
+       "1102",
+       "1103",
+       "1104",
+       "1105",
+       "1106",
+       "1107",
+       "1110",
+       "1111",
+       "1112",
+       "1113",
+       "1114",
+       "1115",
+       "1116",
+       "1117",
+       "1118",
+       "1119",
+       "1120",
+       "1121",
+       "1122",
+       "1123",
+       "1124",
+       "1125",
+       "1126",
+       "1127",
+       "1128",
+       "1129",
+       "1130",
+       "1131",
+       "1150",
+       "1151",
+       "1152",
+       "1153",
+       "1154",
+       "1155",
+       "1156",
+       "1157",
+       "1158",
+       "1159",
+       "1160",
+       "1161",
+       "1162",
+       "1164",
+       "1165",
+       "1166",
+       "1167",
+       "1168",
+       "1169",
+       "1170",
+       "1171",
+       "1172",
+       "1173",
+       "1174",
+       "1175",
+       "1200",
+       "1201",
+       "1202",
+       "1203",
+       "1204",
+       "1205",
+       "1206",
+       "1207",
+       "1208",
+       "1209",
+       "1210",
+       "1211",
+       "1212",
+       "1213",
+       "1214",
+       "1215",
+       "1216",
+       "1218",
+       "1219",
+       "1220",
+       "1221",
+       "1250",
+       "1251",
+       "1252",
+       "1253",
+       "1254",
+       "1255",
+       "1256",
+       "1257",
+       "1259",
+       "1260",
+       "1261",
+       "1263",
+       "1264",
+       "1265",
+       "1266",
+       "1267",
+       "1268",
+       "1270",
+       "1271",
+       "1300",
+       "1301",
+       "1302",
+       "1303",
+       "1304",
+       "1306",
+       "1307",
+       "1308",
+       "1309",
+       "1310",
+       "1311",
+       "1312",
+       "1313",
+       "1314",
+       "1315",
+       "1316",
+       "1317",
+       "1318",
+       "1319",
+       "1320",
+       "1321",
+       "1322",
+       "1323",
+       "1324",
+       "1325",
+       "1326",
+       "1327",
+       "1328",
+       "1329",
+       "1350",
+       "1352",
+       "1353",
+       "1354",
+       "1355",
+       "1356",
+       "1357",
+       "1358",
+       "1359",
+       "1360",
+       "1361",
+       "1362",
+       "1363",
+       "1364",
+       "1365",
+       "1366",
+       "1367",
+       "1368",
+       "1369",
+       "1370",
+       "1371",
+       "1400",
+       "1401",
+       "1402",
+       "1403",
+       "1406",
+       "1407",
+       "1408",
+       "1409",
+       "1410",
+       "1411",
+       "1412",
+       "1413",
+       "1414",
+       "1415",
+       "1416",
+       "1417",
+       "1418",
+       "1419",
+       "1420",
+       "1421",
+       "1422",
+       "1423",
+       "1424",
+       "1425",
+       "1426",
+       "1427",
+       "1428",
+       "1429",
+       "1430",
+       "1432",
+       "1433",
+       "1434",
+       "1435",
+       "1436",
+       "1437",
+       "1438",
+       "1439",
+       "1440",
+       "1441",
+       "1450",
+       "1451",
+       "1452",
+       "1453",
+       "1454",
+       "1455",
+       "1456",
+       "1457",
+       "1458",
+       "1459",
+       "1460",
+       "1461",
+       "1462",
+       "1463",
+       "1464",
+       "1465",
+       "1466",
+       "1467",
+       "1468",
+       "1470",
+       "1471",
+       "1472",
+       "1473"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.67635,
+       "easting": 12.571246,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "19:00",
+        "openDay": "Monday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "18:00",
+        "openDay": "Sunday",
+        "openTime": "12:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Føtex Fisketorvet",
+     "servicePointId": "1505",
+     "pudoId": "DK01505",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1557,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Kalvebod Brygge",
+      "streetNumber": "59",
+      "postalCode": "1560",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Kalvebod Brygge",
+      "streetNumber": "59",
+      "postalCode": "1560",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.662732,
+       "longitude": 12.561475
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1560"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.662732,
+       "easting": 12.561475,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": [
+       {
+        "closeTime": " ",
+        "endDate": "2026-04-02",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Maundy Thursday",
+        "startDate": "2026-04-02"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-04-03",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Good Friday",
+        "startDate": "2026-04-03"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-04-05",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Easter Sunday",
+        "startDate": "2026-04-05"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-04-06",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Easter Monday",
+        "startDate": "2026-04-06"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-05-14",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Ascension Day",
+        "startDate": "2026-05-14"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-05-24",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Pinsedag",
+        "startDate": "2026-05-24"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-05-25",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Whit Monday",
+        "startDate": "2026-05-25"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-06-05",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Grundlovsdag",
+        "startDate": "2026-06-05"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-12-25",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Christmas Day",
+        "startDate": "2026-12-25"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2026-12-26",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "Boxing Day",
+        "startDate": "2026-12-26"
+       },
+       {
+        "closeTime": " ",
+        "endDate": "2027-01-01",
+        "isClosed": false,
+        "openTime": "Tjek for åbningstid på det enkelte posthus",
+        "reason": "New Year's Day",
+        "startDate": "2027-01-01"
+       }
+      ]
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Shop N Play",
+     "servicePointId": "2007",
+     "pudoId": "DK02007",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1627,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG C",
+      "streetName": "Rosenørns Alle",
+      "streetNumber": "38",
+      "postalCode": "1970",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG C",
+      "streetName": "Rosenørns Alle",
+      "streetNumber": "38",
+      "postalCode": "1970",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.682595,
+       "longitude": 12.550526
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1970"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.682595,
+       "easting": 12.550526,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Føtex Carlsberg Byen",
+     "servicePointId": "1799",
+     "pudoId": "DK01799",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 2281,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Tapperitorvet",
+      "streetNumber": "44",
+      "postalCode": "1799",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Tapperitorvet",
+      "streetNumber": "44",
+      "postalCode": "1799",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.663792,
+       "longitude": 12.536002
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1500",
+       "1550",
+       "1551",
+       "1552",
+       "1553",
+       "1554",
+       "1555",
+       "1556",
+       "1557",
+       "1558",
+       "1559",
+       "1560",
+       "1561",
+       "1562",
+       "1563",
+       "1564",
+       "1567",
+       "1568",
+       "1569",
+       "1570",
+       "1571",
+       "1572",
+       "1573",
+       "1574",
+       "1575",
+       "1576",
+       "1577",
+       "1600",
+       "1601",
+       "1602",
+       "1603",
+       "1604",
+       "1605",
+       "1606",
+       "1607",
+       "1608",
+       "1609",
+       "1610",
+       "1611",
+       "1612",
+       "1613",
+       "1614",
+       "1615",
+       "1616",
+       "1617",
+       "1618",
+       "1619",
+       "1620",
+       "1621",
+       "1622",
+       "1623",
+       "1624",
+       "1631",
+       "1632",
+       "1633",
+       "1634",
+       "1635",
+       "1650",
+       "1651",
+       "1652",
+       "1653",
+       "1654",
+       "1655",
+       "1656",
+       "1657",
+       "1658",
+       "1659",
+       "1660",
+       "1661",
+       "1662",
+       "1663",
+       "1664",
+       "1665",
+       "1666",
+       "1667",
+       "1668",
+       "1669",
+       "1670",
+       "1671",
+       "1672",
+       "1673",
+       "1674",
+       "1675",
+       "1676",
+       "1677",
+       "1699",
+       "1700",
+       "1701",
+       "1702",
+       "1703",
+       "1704",
+       "1705",
+       "1706",
+       "1707",
+       "1708",
+       "1709",
+       "1710",
+       "1711",
+       "1712",
+       "1714",
+       "1715",
+       "1716",
+       "1717",
+       "1718",
+       "1719",
+       "1720",
+       "1721",
+       "1722",
+       "1723",
+       "1724",
+       "1725",
+       "1726",
+       "1727",
+       "1728",
+       "1729",
+       "1730",
+       "1731",
+       "1732",
+       "1733",
+       "1734",
+       "1735",
+       "1736",
+       "1737",
+       "1738",
+       "1739",
+       "1749",
+       "1750",
+       "1751",
+       "1752",
+       "1753",
+       "1754",
+       "1755",
+       "1756",
+       "1757",
+       "1758",
+       "1759",
+       "1760",
+       "1761",
+       "1762",
+       "1763",
+       "1764",
+       "1765",
+       "1766",
+       "1770",
+       "1771",
+       "1772",
+       "1773",
+       "1774",
+       "1775",
+       "1777",
+       "1799",
+       "1800",
+       "1801",
+       "1802",
+       "1803",
+       "1804",
+       "1805",
+       "1806",
+       "1807",
+       "1808",
+       "1809",
+       "1810",
+       "1811",
+       "1812",
+       "1813",
+       "1814",
+       "1815",
+       "1816",
+       "1817",
+       "1818",
+       "1819",
+       "1820",
+       "1822",
+       "1823",
+       "1824",
+       "1825",
+       "1826",
+       "1827",
+       "1828",
+       "1829",
+       "1850",
+       "1851",
+       "1852",
+       "1853",
+       "1854",
+       "1855",
+       "1856",
+       "1857",
+       "1860",
+       "1861",
+       "1862",
+       "1863",
+       "1864",
+       "1865",
+       "1866",
+       "1867",
+       "1868",
+       "1870",
+       "1871",
+       "1872",
+       "1873",
+       "1874",
+       "1875",
+       "1876",
+       "1877",
+       "1878",
+       "1879",
+       "1900",
+       "1901",
+       "1902",
+       "1903",
+       "1904",
+       "1905",
+       "1906",
+       "1908",
+       "1909",
+       "1910",
+       "1911",
+       "1912",
+       "1913",
+       "1914",
+       "1915",
+       "1916",
+       "1917",
+       "1920",
+       "1921",
+       "1922",
+       "1923",
+       "1924",
+       "1925",
+       "1926",
+       "1927",
+       "1928",
+       "1950",
+       "1951",
+       "1952",
+       "1953",
+       "1954",
+       "1955",
+       "1956",
+       "1957",
+       "1958",
+       "1959",
+       "1960",
+       "1961",
+       "1962",
+       "1963",
+       "1964",
+       "1965",
+       "1966",
+       "1967",
+       "1970",
+       "1971",
+       "1972",
+       "1973",
+       "1974"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.663792,
+       "easting": 12.536002,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Kvickly Frederiksberg",
+     "servicePointId": "2008",
+     "pudoId": "DK02008",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 2501,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG",
+      "streetName": "Falkoner Alle",
+      "streetNumber": "90",
+      "postalCode": "2000",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG",
+      "streetName": "Falkoner Alle",
+      "streetNumber": "90",
+      "postalCode": "2000",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6857415,
+       "longitude": 12.5393452
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1801",
+       "1802",
+       "1803",
+       "1804",
+       "1805",
+       "1806",
+       "1807",
+       "1808",
+       "1809",
+       "1810",
+       "1811",
+       "1812",
+       "1813",
+       "1814",
+       "1815",
+       "1816",
+       "1817",
+       "1818",
+       "1819",
+       "1820",
+       "1822",
+       "1823",
+       "1824",
+       "1825",
+       "1826",
+       "1827",
+       "1828",
+       "1829",
+       "1850",
+       "1851",
+       "1852",
+       "1853",
+       "1854",
+       "1855",
+       "1856",
+       "1857",
+       "1860",
+       "1861",
+       "1862",
+       "1863",
+       "1864",
+       "1865",
+       "1866",
+       "1867",
+       "1868",
+       "1870",
+       "1871",
+       "1872",
+       "1873",
+       "1874",
+       "1875",
+       "1876",
+       "1877",
+       "1878",
+       "1879",
+       "1900",
+       "1901",
+       "1902",
+       "1903",
+       "1904",
+       "1905",
+       "1906",
+       "1908",
+       "1909",
+       "1910",
+       "1911",
+       "1912",
+       "1913",
+       "1914",
+       "1915",
+       "1916",
+       "1917",
+       "1920",
+       "1921",
+       "1922",
+       "1923",
+       "1924",
+       "1925",
+       "1926",
+       "1927",
+       "1928",
+       "1950",
+       "1951",
+       "1952",
+       "1953",
+       "1954",
+       "1955",
+       "1956",
+       "1957",
+       "1958",
+       "1959",
+       "1960",
+       "1961",
+       "1962",
+       "1963",
+       "1964",
+       "1965",
+       "1966",
+       "1967",
+       "1970",
+       "1971",
+       "1972",
+       "1973",
+       "1974",
+       "2000"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6857415,
+       "easting": 12.5393452,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Føtex City Krøyers Plads",
+     "servicePointId": "1409",
+     "pudoId": "DK01409",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 2809,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Strandgade",
+      "streetNumber": "83",
+      "postalCode": "1401",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Strandgade",
+      "streetNumber": "83",
+      "postalCode": "1401",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6772508,
+       "longitude": 12.5954484
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1000",
+       "1050",
+       "1051",
+       "1052",
+       "1053",
+       "1054",
+       "1055",
+       "1056",
+       "1057",
+       "1058",
+       "1059",
+       "1060",
+       "1061",
+       "1062",
+       "1063",
+       "1064",
+       "1065",
+       "1066",
+       "1067",
+       "1068",
+       "1069",
+       "1070",
+       "1071",
+       "1072",
+       "1073",
+       "1074",
+       "1100",
+       "1101",
+       "1102",
+       "1103",
+       "1104",
+       "1105",
+       "1106",
+       "1107",
+       "1110",
+       "1111",
+       "1112",
+       "1113",
+       "1114",
+       "1115",
+       "1116",
+       "1117",
+       "1118",
+       "1119",
+       "1120",
+       "1121",
+       "1122",
+       "1123",
+       "1124",
+       "1125",
+       "1126",
+       "1127",
+       "1128",
+       "1129",
+       "1130",
+       "1131",
+       "1150",
+       "1151",
+       "1152",
+       "1153",
+       "1154",
+       "1155",
+       "1156",
+       "1157",
+       "1158",
+       "1159",
+       "1160",
+       "1161",
+       "1162",
+       "1164",
+       "1165",
+       "1166",
+       "1435",
+       "1436",
+       "1437",
+       "1438",
+       "1439",
+       "1440",
+       "1441",
+       "1450",
+       "1451",
+       "1452",
+       "1453",
+       "1454",
+       "1455",
+       "1456",
+       "1457",
+       "1458",
+       "1459",
+       "1460",
+       "1461",
+       "1462",
+       "1463",
+       "1464",
+       "1465",
+       "1466",
+       "1467",
+       "1468",
+       "1470",
+       "1471",
+       "1472",
+       "1473"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6772508,
+       "easting": 12.5954484,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Føtex Nordre Fasanvej",
+     "servicePointId": "2004",
+     "pudoId": "DK02004",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 2813,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG",
+      "streetName": "Nordre Fasanvej",
+      "streetNumber": "25",
+      "postalCode": "2000",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG",
+      "streetName": "Nordre Fasanvej",
+      "streetNumber": "25",
+      "postalCode": "2000",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.681519,
+       "longitude": 12.522302
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "2000"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.681519,
+       "easting": 12.522302,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Elite Købmand",
+     "servicePointId": "2515",
+     "pudoId": "DK02515",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3324,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "VALBY",
+      "streetName": "Toftegårds Plads",
+      "streetNumber": "2",
+      "postalCode": "2500",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "VALBY",
+      "streetName": "Toftegårds Plads",
+      "streetNumber": "2",
+      "postalCode": "2500",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.661964,
+       "longitude": 12.5178673
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "2500"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.661964,
+       "easting": 12.5178673,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "24:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "24:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Meny Vermlandsgade",
+     "servicePointId": "2306",
+     "pudoId": "DK02306",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 3338,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Vermlandsgade",
+      "streetNumber": "51",
+      "postalCode": "2300",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Vermlandsgade",
+      "streetNumber": "51",
+      "postalCode": "2300",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.668281,
+       "longitude": 12.606889
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "2300"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.668281,
+       "easting": 12.606889,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "20:00",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "20:00",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "20:00",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "20:00",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "20:00",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "20:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "20:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "transport": "error",
+ "body": {
+  "servicePointInformationResponse": {
+   "compositeFault": {
+    "faults": [
+     {
+      "faultCode": "invalidTypeId",
+      "explanationText": "Invalid typeId: 25 for countryCode: DK"
+     }
+    ]
+   }
+  }
+ }
+}

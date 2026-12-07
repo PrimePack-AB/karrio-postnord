@@ -1,0 +1,1565 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "DK",
+     "customerSupportPhoneNo": "+4570111230"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "Pakkeshop Silvan Vesterbrogade",
+     "servicePointId": "1616",
+     "pudoId": "DK79407",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 0,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "10",
+      "postalCode": "1620",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "10",
+      "postalCode": "1620",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6734918,
+       "longitude": 12.5605723
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1620"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6734918,
+       "easting": 12.5605723,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "19:00",
+        "openDay": "Monday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "19:00",
+        "openDay": "Tuesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "19:00",
+        "openDay": "Wednesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "19:00",
+        "openDay": "Thursday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "19:00",
+        "openDay": "Friday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "19:00",
+        "openDay": "Saturday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "19:00",
+        "openDay": "Sunday",
+        "openTime": "09:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Føtex City Industriens Hus",
+     "servicePointId": "1629",
+     "pudoId": "DK78274",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 476,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "1D",
+      "postalCode": "1620",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "1D",
+      "postalCode": "1620",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.675309,
+       "longitude": 12.5673119
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1620"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.675309,
+       "easting": 12.5673119,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Føtex Vesterbrogade",
+     "servicePointId": "1503",
+     "pudoId": "DK01503",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 607,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "74",
+      "postalCode": "1620",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "74",
+      "postalCode": "1620",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.672828,
+       "longitude": 12.551497
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1050",
+       "1051",
+       "1052",
+       "1053",
+       "1054",
+       "1055",
+       "1056",
+       "1057",
+       "1058",
+       "1059",
+       "1060",
+       "1061",
+       "1062",
+       "1063",
+       "1064",
+       "1065",
+       "1066",
+       "1067",
+       "1068",
+       "1069",
+       "1070",
+       "1071",
+       "1072",
+       "1073",
+       "1074",
+       "1100",
+       "1101",
+       "1102",
+       "1103",
+       "1104",
+       "1105",
+       "1106",
+       "1107",
+       "1110",
+       "1111",
+       "1112",
+       "1113",
+       "1114",
+       "1115",
+       "1116",
+       "1117",
+       "1118",
+       "1119",
+       "1120",
+       "1121",
+       "1122",
+       "1123",
+       "1124",
+       "1125",
+       "1126",
+       "1127",
+       "1128",
+       "1129",
+       "1130",
+       "1131",
+       "1150",
+       "1151",
+       "1152",
+       "1153",
+       "1154",
+       "1155",
+       "1156",
+       "1157",
+       "1158",
+       "1159",
+       "1160",
+       "1161",
+       "1162",
+       "1164",
+       "1165",
+       "1166",
+       "1167",
+       "1168",
+       "1169",
+       "1170",
+       "1171",
+       "1172",
+       "1173",
+       "1174",
+       "1175",
+       "1200",
+       "1201",
+       "1202",
+       "1203",
+       "1204",
+       "1205",
+       "1206",
+       "1207",
+       "1208",
+       "1209",
+       "1210",
+       "1211",
+       "1212",
+       "1213",
+       "1214",
+       "1215",
+       "1216",
+       "1218",
+       "1219",
+       "1220",
+       "1221",
+       "1250",
+       "1251",
+       "1252",
+       "1253",
+       "1254",
+       "1255",
+       "1256",
+       "1257",
+       "1259",
+       "1260",
+       "1261",
+       "1263",
+       "1264",
+       "1265",
+       "1266",
+       "1267",
+       "1268",
+       "1270",
+       "1271",
+       "1300",
+       "1301",
+       "1302",
+       "1303",
+       "1304",
+       "1306",
+       "1307",
+       "1308",
+       "1309",
+       "1310",
+       "1311",
+       "1312",
+       "1313",
+       "1314",
+       "1315",
+       "1316",
+       "1317",
+       "1318",
+       "1319",
+       "1320",
+       "1321",
+       "1322",
+       "1323",
+       "1324",
+       "1325",
+       "1326",
+       "1327",
+       "1328",
+       "1329",
+       "1350",
+       "1352",
+       "1353",
+       "1354",
+       "1355",
+       "1356",
+       "1357",
+       "1358",
+       "1359",
+       "1360",
+       "1361",
+       "1362",
+       "1363",
+       "1364",
+       "1365",
+       "1366",
+       "1367",
+       "1368",
+       "1369",
+       "1370",
+       "1371",
+       "1400",
+       "1401",
+       "1402",
+       "1403",
+       "1406",
+       "1407",
+       "1408",
+       "1409",
+       "1410",
+       "1411",
+       "1412",
+       "1413",
+       "1414",
+       "1415",
+       "1416",
+       "1417",
+       "1418",
+       "1419",
+       "1420",
+       "1421",
+       "1422",
+       "1423",
+       "1424",
+       "1425",
+       "1426",
+       "1427",
+       "1428",
+       "1429",
+       "1430",
+       "1432",
+       "1433",
+       "1434",
+       "1435",
+       "1436",
+       "1437",
+       "1438",
+       "1439",
+       "1440",
+       "1441",
+       "1450",
+       "1451",
+       "1452",
+       "1453",
+       "1454",
+       "1455",
+       "1456",
+       "1457",
+       "1458",
+       "1459",
+       "1460",
+       "1461",
+       "1462",
+       "1463",
+       "1464",
+       "1465",
+       "1466",
+       "1467",
+       "1468",
+       "1470",
+       "1471",
+       "1472",
+       "1473",
+       "1620",
+       "1790",
+       "1820"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.672828,
+       "easting": 12.551497,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Nærboks Superbrugsen Halmtorvet",
+     "servicePointId": "105028",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "De grå Nærbokse står i vindfanget til butikken.",
+     "routeDistance": 710,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Halmtorvet",
+      "streetNumber": "25",
+      "postalCode": "1700",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Halmtorvet",
+      "streetNumber": "25",
+      "postalCode": "1700",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6687006,
+       "longitude": 12.5576264
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.66880601,
+       "easting": 12.55770099,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Pakkeshop Kiosk Trust",
+     "servicePointId": "1708",
+     "pudoId": "DK01708",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 716,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Halmtorvet",
+      "streetNumber": "46",
+      "postalCode": "1700",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Halmtorvet",
+      "streetNumber": "46",
+      "postalCode": "1700",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6689154,
+       "longitude": 12.5570458
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1700"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6689154,
+       "easting": 12.5570458,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "20:00",
+        "openDay": "Sunday",
+        "openTime": "12:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Drugstore",
+     "servicePointId": "1460",
+     "pudoId": "DK01460",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 847,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Letters Big",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Recommended letter",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       },
+       {
+        "name": "Value shipment",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Mikkel Bryggers Gade",
+      "streetNumber": "10",
+      "postalCode": "1460",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Mikkel Bryggers Gade",
+      "streetNumber": "10",
+      "postalCode": "1460",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.67635,
+       "longitude": 12.571246
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1000",
+       "1050",
+       "1051",
+       "1052",
+       "1053",
+       "1054",
+       "1055",
+       "1056",
+       "1057",
+       "1058",
+       "1059",
+       "1060",
+       "1061",
+       "1062",
+       "1063",
+       "1064",
+       "1065",
+       "1066",
+       "1067",
+       "1068",
+       "1069",
+       "1070",
+       "1071",
+       "1072",
+       "1073",
+       "1074",
+       "1100",
+       "1101",
+       "1102",
+       "1103",
+       "1104",
+       "1105",
+       "1106",
+       "1107",
+       "1110",
+       "1111",
+       "1112",
+       "1113",
+       "1114",
+       "1115",
+       "1116",
+       "1117",
+       "1118",
+       "1119",
+       "1120",
+       "1121",
+       "1122",
+       "1123",
+       "1124",
+       "1125",
+       "1126",
+       "1127",
+       "1128",
+       "1129",
+       "1130",
+       "1131",
+       "1150",
+       "1151",
+       "1152",
+       "1153",
+       "1154",
+       "1155",
+       "1156",
+       "1157",
+       "1158",
+       "1159",
+       "1160",
+       "1161",
+       "1162",
+       "1164",
+       "1165",
+       "1166",
+       "1167",
+       "1168",
+       "1169",
+       "1170",
+       "1171",
+       "1172",
+       "1173",
+       "1174",
+       "1175",
+       "1200",
+       "1201",
+       "1202",
+       "1203",
+       "1204",
+       "1205",
+       "1206",
+       "1207",
+       "1208",
+       "1209",
+       "1210",
+       "1211",
+       "1212",
+       "1213",
+       "1214",
+       "1215",
+       "1216",
+       "1218",
+       "1219",
+       "1220",
+       "1221",
+       "1250",
+       "1251",
+       "1252",
+       "1253",
+       "1254",
+       "1255",
+       "1256",
+       "1257",
+       "1259",
+       "1260",
+       "1261",
+       "1263",
+       "1264",
+       "1265",
+       "1266",
+       "1267",
+       "1268",
+       "1270",
+       "1271",
+       "1300",
+       "1301",
+       "1302",
+       "1303",
+       "1304",
+       "1306",
+       "1307",
+       "1308",
+       "1309",
+       "1310",
+       "1311",
+       "1312",
+       "1313",
+       "1314",
+       "1315",
+       "1316",
+       "1317",
+       "1318",
+       "1319",
+       "1320",
+       "1321",
+       "1322",
+       "1323",
+       "1324",
+       "1325",
+       "1326",
+       "1327",
+       "1328",
+       "1329",
+       "1350",
+       "1352",
+       "1353",
+       "1354",
+       "1355",
+       "1356",
+       "1357",
+       "1358",
+       "1359",
+       "1360",
+       "1361",
+       "1362",
+       "1363",
+       "1364",
+       "1365",
+       "1366",
+       "1367",
+       "1368",
+       "1369",
+       "1370",
+       "1371",
+       "1400",
+       "1401",
+       "1402",
+       "1403",
+       "1406",
+       "1407",
+       "1408",
+       "1409",
+       "1410",
+       "1411",
+       "1412",
+       "1413",
+       "1414",
+       "1415",
+       "1416",
+       "1417",
+       "1418",
+       "1419",
+       "1420",
+       "1421",
+       "1422",
+       "1423",
+       "1424",
+       "1425",
+       "1426",
+       "1427",
+       "1428",
+       "1429",
+       "1430",
+       "1432",
+       "1433",
+       "1434",
+       "1435",
+       "1436",
+       "1437",
+       "1438",
+       "1439",
+       "1440",
+       "1441",
+       "1450",
+       "1451",
+       "1452",
+       "1453",
+       "1454",
+       "1455",
+       "1456",
+       "1457",
+       "1458",
+       "1459",
+       "1460",
+       "1461",
+       "1462",
+       "1463",
+       "1464",
+       "1465",
+       "1466",
+       "1467",
+       "1468",
+       "1470",
+       "1471",
+       "1472",
+       "1473"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.67635,
+       "easting": 12.571246,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "19:00",
+        "openDay": "Monday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "08:45"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "18:00",
+        "openDay": "Sunday",
+        "openTime": "12:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 6,
+      "typeName": "Pakkeshop med salg",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Amtulz Designers Lounge",
+     "servicePointId": "1541",
+     "pudoId": "DK77112",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 893,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "91F",
+      "postalCode": "1620",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Vesterbrogade",
+      "streetNumber": "91F",
+      "postalCode": "1620",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.671845,
+       "longitude": 12.5471944
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1620"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.671845,
+       "easting": 12.5471944,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "18:00",
+        "openDay": "Monday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "18:00",
+        "openDay": "Tuesday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "18:00",
+        "openDay": "Wednesday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "18:00",
+        "openDay": "Thursday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "18:00",
+        "openDay": "Friday",
+        "openTime": "11:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "17:00",
+        "openDay": "Saturday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Kiosk 1001 Nat",
+     "servicePointId": "1651",
+     "pudoId": "DK72726",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 992,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Istedgade",
+      "streetNumber": "122",
+      "postalCode": "1650",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Istedgade",
+      "streetNumber": "122",
+      "postalCode": "1650",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6684983,
+       "longitude": 12.550579
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1650"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6684983,
+       "easting": 12.550579,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Service Kiosken",
+     "servicePointId": "1906",
+     "pudoId": "DK15083",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1062,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG C",
+      "streetName": "Vodroffsvej",
+      "streetNumber": "49",
+      "postalCode": "1900",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG C",
+      "streetName": "Vodroffsvej",
+      "streetNumber": "49",
+      "postalCode": "1900",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6795925,
+       "longitude": 12.5546685
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1900"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6795925,
+       "easting": 12.5546685,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "19:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "19:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "19:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "19:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "19:00",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "18:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Pakkeshop Kaffehandlen",
+     "servicePointId": "1461",
+     "pudoId": "DK77071",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1075,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Rådhusstræde",
+      "streetNumber": "10",
+      "postalCode": "1466",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Rådhusstræde",
+      "streetNumber": "10",
+      "postalCode": "1466",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6763595,
+       "longitude": 12.574467
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "1466"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "DK",
+       "northing": 55.6763595,
+       "easting": 12.574467,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "17:00",
+        "openDay": "Sunday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 44,
+      "typeName": "Pakkeshop",
+      "boxType": null
+     }
+    }
+   ]
+  }
+ }
+}

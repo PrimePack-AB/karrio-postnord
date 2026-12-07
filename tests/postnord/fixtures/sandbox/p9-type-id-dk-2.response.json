@@ -1,0 +1,1154 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "DK",
+     "customerSupportPhoneNo": "+4570111230"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "Nærboks Superbrugsen Halmtorvet",
+     "servicePointId": "105028",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "De grå Nærbokse står i vindfanget til butikken.",
+     "routeDistance": 710,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Halmtorvet",
+      "streetNumber": "25",
+      "postalCode": "1700",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Halmtorvet",
+      "streetNumber": "25",
+      "postalCode": "1700",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6687006,
+       "longitude": 12.5576264
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.66880601,
+       "easting": 12.55770099,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Kaktus-towers",
+     "servicePointId": "106835",
+     "pudoId": "DK44988",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks er placeret i bunden af kaktustårn A der ligger tættest på Dybbølsbro. Den findes i rummet ved siden af cykelparkeringen",
+     "routeDistance": 1413,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Dybbølsbro",
+      "streetNumber": "11",
+      "postalCode": "1577",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN V",
+      "streetName": "Dybbølsbro",
+      "streetNumber": "11",
+      "postalCode": "1577",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6637793,
+       "longitude": 12.560392
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.6636763,
+       "easting": 12.56047783,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Superbrugsen Njalsgade",
+     "servicePointId": "106957",
+     "pudoId": "DK70106",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Nærboksen er placeret i porten ved indgangen til SuperBrugsen.",
+     "routeDistance": 2071,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Njalsgade",
+      "streetNumber": "23",
+      "postalCode": "2300",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Njalsgade",
+      "streetNumber": "23",
+      "postalCode": "2300",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6661652,
+       "longitude": 12.5816165
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.66600268,
+       "easting": 12.58081454,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks øster Voldgade",
+     "servicePointId": "106627",
+     "pudoId": "DK32277",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks står udendørs i passagen mellem Gefion Gymnasium og BaseCamp København. Man tilgår pakkeboksen via Øster Voldgade og finder den bag hegnet.",
+     "routeDistance": 2196,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Øster Voldgade",
+      "streetNumber": "8",
+      "postalCode": "1350",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN K",
+      "streetName": "Øster Voldgade",
+      "streetNumber": "8",
+      "postalCode": "1350",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6881438,
+       "longitude": 12.5802141
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.68812817,
+       "easting": 12.58015944,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Coop365 Lundtoftegade",
+     "servicePointId": "105013",
+     "pudoId": "DK05013",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks står til højre for indgangen til Fakta.",
+     "routeDistance": 2838,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN N",
+      "streetName": "Lundtoftegade",
+      "streetNumber": "1",
+      "postalCode": "2200",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN N",
+      "streetName": "Lundtoftegade",
+      "streetNumber": "1",
+      "postalCode": "2200",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6918578,
+       "longitude": 12.5383239
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.6918792,
+       "easting": 12.5386341,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Lidl Nordre Fasanvej",
+     "servicePointId": "106113",
+     "pudoId": "DK10817",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks står ved den anden indgang til Lidl der er på venstre side af butikken.",
+     "routeDistance": 2918,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG",
+      "streetName": "Nordre Fasanvej",
+      "streetNumber": "27",
+      "postalCode": "2000",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "FREDERIKSBERG",
+      "streetName": "Nordre Fasanvej",
+      "streetNumber": "27",
+      "postalCode": "2000",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6819979,
+       "longitude": 12.5226204
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.6820535,
+       "easting": 12.5218278,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Kvickly Nørrebrogade",
+     "servicePointId": "105014",
+     "pudoId": "DK33064",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks står på det sydlige hjørne af Kvickly ved deres parkeringsplads (bagsiden af butikken) med front mod Søllerødgade.",
+     "routeDistance": 3022,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN N",
+      "streetName": "Nørrebrogade",
+      "streetNumber": "155B",
+      "postalCode": "2200",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN N",
+      "streetName": "Nørrebrogade",
+      "streetNumber": "155B",
+      "postalCode": "2200",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6942251,
+       "longitude": 12.5473049
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.69419456,
+       "easting": 12.54731752,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Islands Brygge Syd",
+     "servicePointId": "106910",
+     "pudoId": "DK59734",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Nærboksene er placeret inde i skuret til venstre for indkørslen til grunden.",
+     "routeDistance": 3066,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Artillerivej",
+      "streetNumber": "159R",
+      "postalCode": "2300",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Artillerivej",
+      "streetNumber": "159R",
+      "postalCode": "2300",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6537805,
+       "longitude": 12.5689078
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.6537806,
+       "easting": 12.56890788,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Lidl Søndre Fasanvej",
+     "servicePointId": "105932",
+     "pudoId": "DK33073",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks står til højre for indgangen til Lidl ved indkøbsvognene",
+     "routeDistance": 3074,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "VALBY",
+      "streetName": "Søndre Fasanvej",
+      "streetNumber": "90",
+      "postalCode": "2500",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "VALBY",
+      "streetName": "Søndre Fasanvej",
+      "streetNumber": "90",
+      "postalCode": "2500",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6676924,
+       "longitude": 12.5166767
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.6679044,
+       "easting": 12.517044,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Nærboks Rued Langgaards Vej",
+     "servicePointId": "106605",
+     "pudoId": "DK32255",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Den grå Nærboks står ved skuret til højre for indgangen til nummer21.",
+     "routeDistance": 3086,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": []
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Rued Langgaards Vej",
+      "streetNumber": "27",
+      "postalCode": "2300",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "DK",
+      "city": "KØBENHAVN S",
+      "streetName": "Rued Langgaards Vej",
+      "streetNumber": "27",
+      "postalCode": "2300",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 55.6596414,
+       "longitude": 12.5889153
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 55.6596415,
+       "easting": 12.58891528,
+       "countryCode": "DK"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 2,
+       "label": "Nærboks",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

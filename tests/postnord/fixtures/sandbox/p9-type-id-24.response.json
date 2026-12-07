@@ -1,0 +1,212 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "SE",
+     "customerSupportPhoneNo": "+46771333310"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "PostNord Landvetter",
+     "servicePointId": "235334",
+     "pudoId": "SE19634",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 16571,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "LANDVETTER",
+      "streetName": "Kurirvägen",
+      "streetNumber": "2",
+      "postalCode": "43891",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "LANDVETTER",
+      "streetName": "Kurirvägen",
+      "streetNumber": "2",
+      "postalCode": "43891",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6893128,
+       "longitude": 12.1597683
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "43533",
+       "43803",
+       "43806",
+       "43811",
+       "43812",
+       "43813",
+       "43814",
+       "43821",
+       "43822",
+       "43823",
+       "43833",
+       "43834",
+       "43835",
+       "43836",
+       "43838",
+       "43839",
+       "43870",
+       "43891",
+       "43892",
+       "43893",
+       "43894"
+      ]
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 57.69009,
+       "easting": 12.161494,
+       "countryCode": "SE"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "14:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": [
+       {
+        "closeTime": "",
+        "endDate": "2026-12-24",
+        "isClosed": true,
+        "openTime": "",
+        "reason": "Christmas Eve",
+        "startDate": "2026-12-24"
+       },
+       {
+        "closeTime": "",
+        "endDate": "2026-12-25",
+        "isClosed": true,
+        "openTime": "",
+        "reason": "Christmas Day",
+        "startDate": "2026-12-25"
+       },
+       {
+        "closeTime": "",
+        "endDate": "2026-12-26",
+        "isClosed": true,
+        "openTime": "",
+        "reason": "Boxing Day",
+        "startDate": "2026-12-26"
+       },
+       {
+        "closeTime": "",
+        "endDate": "2026-12-31",
+        "isClosed": true,
+        "openTime": "",
+        "reason": "New Year's Eve",
+        "startDate": "2026-12-31"
+       },
+       {
+        "closeTime": "",
+        "endDate": "2027-01-01",
+        "isClosed": true,
+        "openTime": "",
+        "reason": "New Year's Day",
+        "startDate": "2027-01-01"
+       },
+       {
+        "closeTime": "",
+        "endDate": "2027-01-06",
+        "isClosed": true,
+        "openTime": "",
+        "reason": "Trettondagen",
+        "startDate": "2027-01-06"
+       }
+      ]
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 24,
+      "typeName": "Postnord Inlämning",
+      "boxType": null
+     }
+    }
+   ]
+  }
+ }
+}

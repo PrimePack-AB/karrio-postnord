@@ -1,8 +1,10 @@
 """Offline checks on the sandbox evidence fixtures.
 
 The fixtures back the sandbox citations in the probe notes
-(docs/notes/sandbox/cn23-composition-sandbox-probe.md, and for P8
-docs/notes/sandbox/phone-number-policy-sandbox-probe.md): each is a copy
+(docs/notes/sandbox/cn23-composition-sandbox-probe.md, for P8
+docs/notes/sandbox/phone-number-policy-sandbox-probe.md, and for the P9
+typeId lookups docs/notes/sandbox/service-point-type-id-sandbox-probe.md):
+each is a copy
 of a capture file named by the manifest, byte-identical except where the
 customer number or application id was replaced by its placeholder. The
 responses and the manifest are committed under fixtures/sandbox/; the
@@ -30,7 +32,12 @@ FIXTURE_DIR = FIXTURES_ROOT / "sandbox"
 MANIFEST_PATH = FIXTURE_DIR / "manifest.json"
 NOTES_DIR = pathlib.Path(__file__).resolve().parents[2] / "docs" / "notes" / "sandbox"
 PROBE_NOTE = NOTES_DIR / "cn23-composition-sandbox-probe.md"
-PROBE_NOTES = (PROBE_NOTE, NOTES_DIR / "phone-number-policy-sandbox-probe.md")
+PROBE_NOTES = (
+    PROBE_NOTE,
+    NOTES_DIR / "phone-number-policy-sandbox-probe.md",
+    NOTES_DIR / "service-point-type-id-sandbox-probe.md",
+)
+TYPE_ID_CASES = ("4", "6", "24", "25", "37", "38", "44", "46", "54", "61", "2", "full", "reduced")
 NOTE_ROW = re.compile(
     r"^\| (\d{8}T\d{6}Z) \| `([^`]+)` \| `([0-9a-f]{64})` \|$", re.MULTILINE
 )
@@ -72,6 +79,11 @@ EXPECTED_SEGMENTS = {
     "p8_phone_policy_17_omit": {"response.parsed"},
     "p8_phone_policy_18_omit": {"response.parsed"},
     "p8_phone_policy_18_no_consignee_phone": {"response.parsed"},
+    **{
+        f"p9_type_id_{prefix}{case}": {"response.parsed"}
+        for prefix in ("", "dk_")
+        for case in TYPE_ID_CASES
+    },
 }
 
 
@@ -192,7 +204,7 @@ class TestSandboxEvidenceManifest(unittest.TestCase):
                 self.assertEqual(entry["source_sha256"], table[source])
                 pinned += 1
         # every byte-identical fixture, the printouts included, is pinned
-        self.assertEqual(pinned, 16)
+        self.assertEqual(pinned, 42)
 
     def test_redacted_fixtures_record_no_source_digest(self):
         table = note_capture_table()
@@ -418,6 +430,54 @@ class TestSandboxEvidenceSecrets(unittest.TestCase):
                 self.assertIn("omitted", data)
                 self.assertRegex(data["sha256"][0], r"^[0-9a-f]{64}$")
                 self.assertNotIn("SAO-HR-25060301", json.dumps(body))
+
+    def test_the_p9_type_id_lookups_accept_per_country(self):
+        # case: (SE outcome, DK outcome); a list is the accepted point
+        # typeIds, a str the single fault's code and explanation text.
+        refused = 'invalidTypeId: Invalid typeId: {} for countryCode: {}'
+        empty = "API-400: No service points found"
+        cases: typing.Dict[str, typing.Tuple[typing.Any, typing.Any]] = {
+            "4": (refused.format(4, "SE"), empty),
+            "6": (refused.format(6, "SE"), [6]),
+            "24": ([24], refused.format(24, "DK")),
+            "25": ([25], refused.format(25, "DK")),
+            "37": (refused.format(37, "SE"), refused.format(37, "DK")),
+            "38": (refused.format(38, "SE"), refused.format(38, "DK")),
+            "44": (refused.format(44, "SE"), [44]),
+            "46": (refused.format(46, "SE"), empty),
+            "54": ([54], refused.format(54, "DK")),
+            "61": (refused.format(61, "SE"), refused.format(61, "DK")),
+            "2": ([2], [2]),
+            "full": (refused.format(4, "SE"), refused.format(24, "DK")),
+            "reduced": ([2, 25], [2, 6, 44]),
+        }
+        entries = {e["fixture"]: e for e in manifest()["fixtures"]}
+        for case, expected in cases.items():
+            for prefix, outcome in zip(("", "dk-"), expected):
+                fixture = f"p9-type-id-{prefix}{case}.response.json"
+                with self.subTest(fixture=fixture):
+                    entry = entries[fixture]
+                    self.assertTrue(entry["byte_identical"])
+                    self.assertTrue(
+                        entry["probe_note"].endswith("service-point-type-id-sandbox-probe.md")
+                    )
+                    document = json.loads((FIXTURE_DIR / fixture).read_text())
+                    information = document["body"]["servicePointInformationResponse"]
+                    if isinstance(outcome, str):
+                        self.assertEqual(document["transport"], "error")
+                        self.assertNotIn("servicePoints", information)
+                        (fault,) = information["compositeFault"]["faults"]
+                        self.assertEqual(
+                            f"{fault['faultCode']}: {fault['explanationText']}", outcome
+                        )
+                    else:
+                        self.assertEqual(document["transport"], "response")
+                        points = information["servicePoints"]
+                        self.assertEqual(len(points), 10 if case != "24" else 1)
+                        self.assertEqual(
+                            sorted({point["type"]["typeId"] for point in points}),
+                            outcome,
+                        )
 
 
 if __name__ == "__main__":

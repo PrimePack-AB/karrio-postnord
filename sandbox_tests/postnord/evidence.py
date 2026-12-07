@@ -86,6 +86,9 @@ ROUND_SIX = "20261026T101429Z"
 ROUND_SEVEN = "20261026T104757Z"
 ROUND_EIGHT = "20261109T111647Z"
 PHONE_POLICY_NOTE = "docs/notes/sandbox/phone-number-policy-sandbox-probe.md"
+ROUND_NINE = "20261207T134302Z"
+ROUND_NINE_DK = "20261207T134511Z"
+TYPE_ID_NOTE = "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
 
 CATALOG: typing.Tuple[FixtureSpec, ...] = (
     FixtureSpec(
@@ -371,6 +374,111 @@ CATALOG: typing.Tuple[FixtureSpec, ...] = (
         ),
         probe_note=PHONE_POLICY_NOTE,
     ),
+)
+
+
+def _type_id_lookup_spec(
+    run: str, case: str, stem: int, type_ids: str, outcome: str
+) -> FixtureSpec:
+    dk = case.startswith("dk_")
+    return FixtureSpec(
+        fixture=f"p9-type-id-{case.replace('_', '-')}.response.json",
+        kind="response.parsed",
+        segment=f"p9_type_id_{case}",
+        run=run,
+        capture=f"{stem:03d}-p9_type_id_{case}.response.parsed.json",
+        description=(
+            "a Service Points v5 nearest byaddress lookup through the "
+            "connector from "
+            + (
+                "a Copenhagen address (DK 1620)"
+                if dk
+                else "the Göteborg recipient (SE 41119)"
+            )
+            + " (ten nearest, context optionalservicepoint) with typeId "
+            f"{type_ids}: {outcome}"
+        ),
+        probe_note=TYPE_ID_NOTE,
+    )
+
+
+def _refused(type_id: str, country: str = "SE") -> str:
+    return (
+        "refused, compositeFault invalidTypeId "
+        f'"Invalid typeId: {type_id} for countryCode: {country}", no service points.'
+    )
+
+
+def _empty(type_id: str) -> str:
+    return (
+        f"typeId {type_id} not refused as invalid, but answered with compositeFault "
+        'API-400 "No service points found" and no service points.'
+    )
+
+
+RULED_SET = "4,6,24,25,37,38,44,46,54,61,2 (the ruled SERVICE_POINT_CODE_TYPE_IDS)"
+
+# The P9 typeId rounds: (run, case, capture stem, typeId filter, outcome) in
+# firing order, SE from the P9 booking recipient, then DK.
+TYPE_ID_LOOKUPS: typing.Tuple[typing.Tuple[str, str, int, str, str], ...] = (
+    (ROUND_NINE, "4", 1, "4", _refused("4")),
+    (ROUND_NINE, "6", 3, "6", _refused("6")),
+    (ROUND_NINE, "24", 5, "24", "accepted, one point of typeId 24 (typeName Postnord Inlämning)."),
+    (ROUND_NINE, "25", 7, "25", "accepted, ten points of typeId 25 (typeName Postombud)."),
+    (ROUND_NINE, "37", 9, "37", _refused("37")),
+    (ROUND_NINE, "38", 11, "38", _refused("38")),
+    (ROUND_NINE, "44", 13, "44", _refused("44")),
+    (ROUND_NINE, "46", 15, "46", _refused("46")),
+    (ROUND_NINE, "54", 17, "54", "accepted, ten points of typeId 54 (typeName Utlämningsställe)."),
+    (ROUND_NINE, "61", 19, "61", _refused("61")),
+    (ROUND_NINE, "2", 21, "2", "accepted, ten points of typeId 2 (typeName Parcel Box Location)."),
+    (
+        ROUND_NINE,
+        "full",
+        23,
+        RULED_SET,
+        "refused with a single fault naming only the first invalid id, "
+        'invalidTypeId "Invalid typeId: 4 for countryCode: SE", no service points.',
+    ),
+    (
+        ROUND_NINE,
+        "reduced",
+        25,
+        "24,25,54,2 (the ruled set minus every id refused alone)",
+        "accepted, ten points: six of typeId 2 (Parcel Box Location) and "
+        "four of typeId 25 (Postombud).",
+    ),
+    (ROUND_NINE_DK, "dk_4", 1, "4", _empty("4")),
+    (ROUND_NINE_DK, "dk_6", 3, "6", "accepted, ten points of typeId 6 (typeName Pakkeshop med salg)."),
+    (ROUND_NINE_DK, "dk_24", 5, "24", _refused("24", "DK")),
+    (ROUND_NINE_DK, "dk_25", 7, "25", _refused("25", "DK")),
+    (ROUND_NINE_DK, "dk_37", 9, "37", _refused("37", "DK")),
+    (ROUND_NINE_DK, "dk_38", 11, "38", _refused("38", "DK")),
+    (ROUND_NINE_DK, "dk_44", 13, "44", "accepted, ten points of typeId 44 (typeName Pakkeshop)."),
+    (ROUND_NINE_DK, "dk_46", 15, "46", _empty("46")),
+    (ROUND_NINE_DK, "dk_54", 17, "54", _refused("54", "DK")),
+    (ROUND_NINE_DK, "dk_61", 19, "61", _refused("61", "DK")),
+    (ROUND_NINE_DK, "dk_2", 21, "2", "accepted, ten points of typeId 2 (typeName Parcel Box Location)."),
+    (
+        ROUND_NINE_DK,
+        "dk_full",
+        23,
+        RULED_SET,
+        "refused with a single fault naming only the first invalid id, "
+        'invalidTypeId "Invalid typeId: 24 for countryCode: DK", no service points.',
+    ),
+    (
+        ROUND_NINE_DK,
+        "dk_reduced",
+        25,
+        "6,44,2 (the ruled set minus every id that drew a fault alone, 4 and 46 included)",
+        "accepted, ten points: seven of typeId 44 (Pakkeshop), two of typeId 6 "
+        "(Pakkeshop med salg), and one of typeId 2 (Parcel Box Location).",
+    ),
+)
+
+CATALOG = CATALOG + tuple(
+    _type_id_lookup_spec(*lookup) for lookup in TYPE_ID_LOOKUPS
 )
 
 

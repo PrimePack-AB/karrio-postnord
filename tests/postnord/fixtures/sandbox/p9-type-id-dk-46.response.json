@@ -1,0 +1,15 @@
+{
+ "transport": "error",
+ "body": {
+  "servicePointInformationResponse": {
+   "compositeFault": {
+    "faults": [
+     {
+      "faultCode": "API-400",
+      "explanationText": "No service points found"
+     }
+    ]
+   }
+  }
+ }
+}

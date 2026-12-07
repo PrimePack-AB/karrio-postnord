@@ -1,0 +1,1255 @@
+{
+ "transport": "response",
+ "body": {
+  "servicePointInformationResponse": {
+   "customerSupports": [
+    {
+     "country": "SE",
+     "customerSupportPhoneNo": "+46771333310"
+    }
+   ],
+   "servicePoints": [
+    {
+     "name": "Hemköp Linnegatan",
+     "servicePointId": "233274",
+     "pudoId": "SE19928",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1192,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnégatan",
+      "streetNumber": "36A",
+      "postalCode": "41304",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnégatan",
+      "streetNumber": "36A",
+      "postalCode": "41304",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6956406,
+       "longitude": 11.9521113
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41301",
+       "41302",
+       "41304",
+       "41305",
+       "41315"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6956406,
+       "easting": 11.9521113,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 25,
+      "typeName": "Postombud",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Paketbox Hemköp Masthugget",
+     "servicePointId": "2896447",
+     "pudoId": "SE82356",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Inne i butiken på kortsidan.",
+     "routeDistance": 1243,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Masthuggstorget",
+      "streetNumber": "3",
+      "postalCode": "41327",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Masthuggstorget",
+      "streetNumber": "3",
+      "postalCode": "41327",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6984608,
+       "longitude": 11.9431001
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 57.69854139,
+       "easting": 11.94299161,
+       "countryCode": "SE"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 3,
+       "label": "MyBox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        },
+        {
+         "id": 2,
+         "label": "BankID"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Hemköp Masthugget",
+     "servicePointId": "233275",
+     "pudoId": "SE20168",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1247,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Masthuggstorget",
+      "streetNumber": "3",
+      "postalCode": "41327",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Masthuggstorget",
+      "streetNumber": "3",
+      "postalCode": "41327",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6984608,
+       "longitude": 11.9431001
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "40031",
+       "40032",
+       "40231",
+       "40232",
+       "40233",
+       "40234",
+       "40235",
+       "40236",
+       "40311",
+       "40312",
+       "40313",
+       "40314",
+       "40315",
+       "40316",
+       "40317",
+       "40320",
+       "41303",
+       "41306",
+       "41316",
+       "41317",
+       "41318",
+       "41327",
+       "41328",
+       "41329"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6984608,
+       "easting": 11.9431001,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "07:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 25,
+      "typeName": "Postombud",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Paketbox Norra Liden",
+     "servicePointId": "2270912",
+     "pudoId": "SE41148",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Till vänster om portiken",
+     "routeDistance": 1306,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Norra Liden",
+      "streetNumber": "19",
+      "postalCode": "41118",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Norra Liden",
+      "streetNumber": "19",
+      "postalCode": "41118",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.7040156,
+       "longitude": 11.9598698
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 57.70468438,
+       "easting": 11.95937227,
+       "countryCode": "SE"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 3,
+       "label": "MyBox",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        },
+        {
+         "id": 2,
+         "label": "BankID"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Willys Hvitfeldtsplatsen",
+     "servicePointId": "221176",
+     "pudoId": "SE20004",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1340,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Hvitfeldtsplatsen",
+      "streetNumber": "1",
+      "postalCode": "41120",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Hvitfeldtsplatsen",
+      "streetNumber": "1",
+      "postalCode": "41120",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.7023554,
+       "longitude": 11.9613979
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41106",
+       "41107",
+       "41108",
+       "41109",
+       "41110",
+       "41113",
+       "41114",
+       "41115",
+       "41116",
+       "41117",
+       "41118",
+       "41119",
+       "41120",
+       "41121",
+       "41330"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.7023554,
+       "easting": 11.9613979,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "21:00",
+        "openDay": "Monday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "21:00",
+        "openDay": "Tuesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "21:00",
+        "openDay": "Wednesday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "21:00",
+        "openDay": "Thursday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "21:00",
+        "openDay": "Friday",
+        "openTime": "07:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "21:00",
+        "openDay": "Saturday",
+        "openTime": "08:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "08:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 25,
+      "typeName": "Postombud",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Paketbox 4-gott Linné",
+     "servicePointId": "2956557",
+     "pudoId": "SE84715",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Indoor",
+     "routeDistance": 1389,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnégatan",
+      "streetNumber": "45",
+      "postalCode": "41308",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnégatan",
+      "streetNumber": "45",
+      "postalCode": "41308",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6939049,
+       "longitude": 11.951968
+      }
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6939049,
+       "easting": 11.951968,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "22:00",
+        "openDay": "Friday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "22:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "22:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 6,
+       "label": "BigBox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        },
+        {
+         "id": 2,
+         "label": "BankID"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Snusanta",
+     "servicePointId": "233269",
+     "pudoId": "SE20020",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": null,
+     "routeDistance": 1561,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": [
+       {
+        "name": "Parcel",
+        "timeSlots": {
+         "availableForPickupEarlyCollect": [],
+         "availableForPickupStandard": [
+          {
+           "earliestTime": null,
+           "day": "MONDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "TUESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "WEDNESDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "THURSDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "FRIDAY"
+          },
+          {
+           "earliestTime": null,
+           "day": "SATURDAY"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnégatan",
+      "streetNumber": "57",
+      "postalCode": "41308",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Linnégatan",
+      "streetNumber": "57",
+      "postalCode": "41308",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6922747,
+       "longitude": 11.9521446
+      }
+     },
+     "notificationArea": {
+      "postalCodes": [
+       "41308",
+       "41309",
+       "41310",
+       "41311"
+      ]
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6922747,
+       "easting": 11.9521446,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "19:00",
+        "openDay": "Monday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "19:00",
+        "openDay": "Tuesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "19:00",
+        "openDay": "Wednesday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "19:00",
+        "openDay": "Thursday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "19:00",
+        "openDay": "Friday",
+        "openTime": "09:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "19:00",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "16:00",
+        "openDay": "Sunday",
+        "openTime": "11:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 1,
+      "groupTypeName": "Service agent",
+      "typeId": 25,
+      "typeName": "Postombud",
+      "boxType": null
+     }
+    },
+    {
+     "name": "Paketbox Miljöhus Jungmansgatan 27",
+     "servicePointId": "2545124",
+     "pudoId": "SE50124",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Gavel miljöhus - Jungmansgatan 27",
+     "routeDistance": 1624,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Jungmansgatan",
+      "streetNumber": "27",
+      "postalCode": "41315",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Jungmansgatan",
+      "streetNumber": "27",
+      "postalCode": "41315",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6937836,
+       "longitude": 11.9464061
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 57.693784,
+       "easting": 11.946482,
+       "countryCode": "SE"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 3,
+       "label": "MyBox",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        },
+        {
+         "id": 2,
+         "label": "BankID"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Paketbox Vasa Tobak & Konfektyr",
+     "servicePointId": "2967054",
+     "pudoId": "SE85198",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Indoor",
+     "routeDistance": 1628,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Vasagatan",
+      "streetNumber": "11",
+      "postalCode": "41124",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Vasagatan",
+      "streetNumber": "11",
+      "postalCode": "41124",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6978017,
+       "longitude": 11.9653514
+      }
+     },
+     "coordinates": [
+      {
+       "countryCode": "SE",
+       "northing": 57.6978017,
+       "easting": 11.9653514,
+       "srId": "EPSG:4326"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "22:00",
+        "openDay": "Monday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "22:00",
+        "openDay": "Tuesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "22:00",
+        "openDay": "Wednesday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "22:00",
+        "openDay": "Thursday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "10:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "21:00",
+        "openDay": "Sunday",
+        "openTime": "10:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 6,
+       "label": "BigBox",
+       "located": "Indoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        },
+        {
+         "id": 2,
+         "label": "BankID"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Paketbox övre Husargatan 12",
+     "servicePointId": "2293019",
+     "pudoId": "SE44830",
+     "routingCode": null,
+     "handlingOffice": null,
+     "locationDetail": "Vid passage ut mot cykelbanan.",
+     "routeDistance": 1644,
+     "pickup": {
+      "cashOnDelivery": null,
+      "heavyGoodsProducts": [],
+      "products": []
+     },
+     "visitingAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Övre Husargatan",
+      "streetNumber": "12",
+      "postalCode": "41314",
+      "additionalDescription": null
+     },
+     "deliveryAddress": {
+      "countryCode": "SE",
+      "city": "GÖTEBORG",
+      "streetName": "Övre Husargatan",
+      "streetNumber": "12",
+      "postalCode": "41314",
+      "additionalDescription": null,
+      "coordinate": {
+       "latitude": 57.6932746,
+       "longitude": 11.9573188
+      }
+     },
+     "coordinates": [
+      {
+       "srId": "EPSG:4326",
+       "northing": 57.6934294,
+       "easting": 11.9566431,
+       "countryCode": "SE"
+      }
+     ],
+     "openingHours": {
+      "postalServices": [
+       {
+        "closeDay": "Monday",
+        "closeTime": "23:59",
+        "openDay": "Monday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Tuesday",
+        "closeTime": "23:59",
+        "openDay": "Tuesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Wednesday",
+        "closeTime": "23:59",
+        "openDay": "Wednesday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Thursday",
+        "closeTime": "23:59",
+        "openDay": "Thursday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Friday",
+        "closeTime": "23:59",
+        "openDay": "Friday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Saturday",
+        "closeTime": "23:59",
+        "openDay": "Saturday",
+        "openTime": "00:00"
+       },
+       {
+        "closeDay": "Sunday",
+        "closeTime": "23:59",
+        "openDay": "Sunday",
+        "openTime": "00:00"
+       }
+      ],
+      "specialDates": []
+     },
+     "type": {
+      "groupTypeId": 2,
+      "groupTypeName": "Service box",
+      "typeId": 2,
+      "typeName": "Parcel Box Location",
+      "boxType": {
+       "id": 3,
+       "label": "MyBox",
+       "located": "Outdoor",
+       "pickupRequirements": [
+        {
+         "id": 1,
+         "label": "PostNord App"
+        },
+        {
+         "id": 2,
+         "label": "BankID"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
