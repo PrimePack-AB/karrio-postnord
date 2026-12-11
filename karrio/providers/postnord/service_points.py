@@ -133,18 +133,31 @@ def match_service_point_code(
     for point in points:
         if str(point.get("id") or "").strip() != target:
             continue
-        address = point.get("address") or {}
-        complete = all(
-            [
-                point.get("name"),
-                address.get("address_line1"),
-                address.get("city"),
-                address.get("postal_code"),
-                address.get("country_code"),
-            ]
-        )
-        return point if complete else None
+        return point if _is_complete(point) else None
     return None
+
+
+def first_complete_service_point(points: typing.List[dict]) -> typing.Optional[dict]:
+    """The first point in the carrier's order that the booking can synthesize.
+
+    Service Points v5 returns the nearest points sorted by driving distance;
+    a point missing its id, name or a delivery address member is skipped.
+    """
+    return next((point for point in points if _is_complete(point)), None)
+
+
+def _is_complete(point: dict) -> bool:
+    address = point.get("address") or {}
+    return all(
+        [
+            str(point.get("id") or "").strip(),
+            point.get("name"),
+            address.get("address_line1"),
+            address.get("city"),
+            address.get("postal_code"),
+            address.get("country_code"),
+        ]
+    )
 
 
 def _normalize_service_point(point: dict) -> dict:

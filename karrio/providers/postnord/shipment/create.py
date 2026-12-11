@@ -432,6 +432,11 @@ def _extract_details(
             tracking_numbers=tracking_numbers,
             shipment_identifiers=shipment_identifiers,
             **({"printout_composition": composed_kinds} if composed_kinds else {}),
+            **(
+                {"service_point": ctx["auto_selected_service_point"]}
+                if ctx.get("auto_selected_service_point")
+                else {}
+            ),
         ),
     )
 
@@ -981,6 +986,7 @@ def shipment_request(
     service_point_option_keys = (
         provider_units.SERVICE_POINT_DETAIL_OPTIONS
         | provider_units.SERVICE_POINT_CODE_OPTIONS
+        | provider_units.SERVICE_POINT_AUTO_SELECT_OPTIONS
     )
     additional_service_codes = [
         option.code
@@ -1001,6 +1007,29 @@ def shipment_request(
     )
     if code_error:
         raise lib.exceptions.FieldError(code_error)
+
+    # options.postnord_service_point_auto_select asks the proxy to book the
+    # first point of the nearest lookup; a code or an explicit point wins,
+    # and the option is inert on any other service.
+    service_point_auto_select = (
+        bool(options.postnord_service_point_auto_select.state)
+        and service == provider_units.SERVICE_POINT_CODE_SERVICE
+        and not service_point_code
+        and not options.postnord_service_point_id.state
+    )
+    if (
+        service_point_auto_select
+        and recipient.country_code not in provider_units.SERVICE_POINT_CODE_TYPE_IDS
+    ):
+        raise lib.exceptions.FieldError(
+            {
+                "options.postnord_service_point_auto_select": (
+                    "the service point auto-select searches only for recipients in "
+                    f"{', '.join(provider_units.SERVICE_POINT_CODE_TYPE_IDS)}; "
+                    f"this shipment's recipient country is {recipient.country_code}"
+                )
+            }
+        )
 
     # A chosen service point switches the product into optional-service-point
     # mode (A7), per the official "MyPack Collect (19) + Addon: Optional
@@ -1324,6 +1353,9 @@ def shipment_request(
                 dict(code=service_point_code, payload=payload)
                 if service_point_code
                 else None
+            ),
+            service_point_auto_select=lib.identity(
+                dict(payload=payload) if service_point_auto_select else None
             ),
             customs_declared=(
                 customs_declaration is not None

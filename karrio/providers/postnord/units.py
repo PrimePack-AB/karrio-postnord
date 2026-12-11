@@ -264,6 +264,14 @@ class ShippingOption(lib.Enum):
     # out of the code list.
     postnord_service_point_code = lib.OptionEnum("servicepointCode", str)
 
+    # Booking-time auto-select: on MyPack Collect (19) with neither a code
+    # nor an explicit point, the proxy books the first complete point of the
+    # same nearest lookup and reports it as meta.service_point. Inert on the
+    # wire, so SERVICE_POINT_AUTO_SELECT_OPTIONS keeps it out of the code list.
+    postnord_service_point_auto_select = lib.OptionEnum(
+        "servicepointAutoSelect", bool, meta=dict(category="PUDO")
+    )
+
     """ Unified Option type mapping """
     cash_on_delivery = postnord_cod
     insurance = postnord_insurance
@@ -377,6 +385,10 @@ SERVICE_POINT_DETAIL_OPTIONS = frozenset(
 # booking is sent, so its wire code never reaches PostNord.
 SERVICE_POINT_CODE_OPTIONS = frozenset(
     {ShippingOption.postnord_service_point_code.name}
+)
+
+SERVICE_POINT_AUTO_SELECT_OPTIONS = frozenset(
+    {ShippingOption.postnord_service_point_auto_select.name}
 )
 
 
@@ -910,6 +922,7 @@ SERVICE_POINT_CODE_TYPE_IDS: typing.Mapping[str, str] = types.MappingProxyType(
     }
 )
 SERVICE_POINT_CODE_NOT_FOUND = "SERVICE_POINT_CODE_NOT_FOUND"
+SERVICE_POINT_NOT_FOUND = "SERVICE_POINT_NOT_FOUND"
 
 
 class TrackingStatus(lib.Enum):

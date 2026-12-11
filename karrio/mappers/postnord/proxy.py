@@ -125,6 +125,19 @@ class Proxy(proxy.Proxy):
                 return resolved
             request = resolved
 
+        # options.postnord_service_point_auto_select books the first complete
+        # point of the same nearest lookup. Unlike the code resolution, a
+        # lookup that fails as a request (a timeout, a connection error, a
+        # 5xx) raises, so the SDK reports it as an internal error and callers
+        # can retry it; only an answered lookup becomes a fault body.
+        auto_selected_point = None
+        auto_select = request.ctx.get("service_point_auto_select")
+        if auto_select is not None:
+            selected = self._auto_select_service_point(auto_select)
+            if isinstance(selected, lib.Deserializable):
+                return selected
+            request, auto_selected_point = selected
+
         # Format is selected by endpoint path: /labels/zpl for ZPL, else
         # /labels/pdf (default). Both take the identical ediInstruction body and
         # return the identical ediLabelResponse. The physical size travels as the
@@ -196,7 +209,121 @@ class Proxy(proxy.Proxy):
         )
 
         return lib.Deserializable(
-            response, lib.to_dict, dict(request.ctx, **customs_ctx)
+            response,
+            lib.to_dict,
+            dict(
+                request.ctx,
+                **customs_ctx,
+                **(
+                    dict(auto_selected_service_point=auto_selected_point)
+                    if auto_selected_point
+                    else {}
+                ),
+            ),
+        )
+
+    def _auto_select_service_point(
+        self, auto_select: dict
+    ) -> typing.Union[typing.Tuple[lib.Serializable, dict], lib.Deserializable]:
+        """Choose the first complete nearest point for an auto-select booking.
+
+        Returns the booking request rebuilt with the point's six explicit
+        detail options and the ``meta.service_point`` record, or the fault
+        response to return in place of a booking: the lookup's own error body,
+        or a synthesized ``SERVICE_POINT_NOT_FOUND`` naming the searched
+        address when the window holds no complete point. A lookup that fails
+        as a request raises out of ``lib.request``.
+        """
+        payload = auto_select["payload"]
+        recipient = payload.recipient
+        lookup = provider_service_points.service_point_resolution_request(
+            recipient, self.settings
+        )
+        response = lib.request(
+            url=self._url(lookup.ctx["path"], **lookup.serialize()),
+            trace=self.trace_as("json"),
+            method="GET",
+            on_error=_raise_server_error,
+        )
+
+        body = lib.failsafe(lambda: lib.to_dict(response))
+        if not isinstance(body, dict):
+            return _fault_response(
+                dict(
+                    message="service point lookup returned an unreadable body: "
+                    f"{response}"
+                )
+            )
+
+        information = body.get("servicePointInformationResponse") or {}
+        points, lookup_messages = provider_service_points.parse_service_points_response(
+            lib.Deserializable(body, lib.identity), self.settings
+        )
+        if lookup_messages:
+            return _fault_response(
+                information
+                if provider_error.parse_error_response(information, self.settings)
+                else body
+            )
+
+        point = provider_service_points.first_complete_service_point(points)
+        if point is None:
+            searched = dict(
+                street=recipient.address_line1,
+                postal_code=recipient.postal_code,
+                city=recipient.city,
+                country_code=recipient.country_code,
+            )
+            return _fault_response(
+                dict(
+                    compositeFault=dict(
+                        faults=[
+                            dict(
+                                faultCode=provider_units.SERVICE_POINT_NOT_FOUND,
+                                explanationText=(
+                                    "options.postnord_service_point_auto_select "
+                                    "found no service point near "
+                                    + ", ".join(
+                                        part
+                                        for part in (
+                                            searched["street"],
+                                            lib.text(
+                                                searched["postal_code"],
+                                                searched["city"],
+                                            ),
+                                            searched["country_code"],
+                                        )
+                                        if part
+                                    )
+                                ),
+                                faultReferences=[
+                                    dict(key=key, value=value)
+                                    for key, value in searched.items()
+                                    if value
+                                ],
+                            )
+                        ]
+                    )
+                )
+            )
+
+        options = {
+            key: value
+            for key, value in (payload.options or {}).items()
+            if key
+            != provider_units.ShippingOption.postnord_service_point_auto_select.name
+        }
+        details = _service_point_code_options(point)
+        enriched = attr.evolve(payload, options={**options, **details})
+        option = provider_units.ShippingOption
+        return provider_shipment.shipment_request(enriched, self.settings), dict(
+            id=details[option.postnord_service_point_id.name],
+            name=details[option.postnord_service_point_name.name],
+            street=details[option.postnord_service_point_street.name],
+            postal_code=details[option.postnord_service_point_postal_code.name],
+            city=details[option.postnord_service_point_city.name],
+            country_code=details[option.postnord_service_point_country_code.name],
+            auto_selected=True,
         )
 
     def _resolve_service_point_code(
@@ -496,6 +623,20 @@ class Proxy(proxy.Proxy):
 def _fault_response(body: dict) -> lib.Deserializable:
     """A fault body as the response to return in place of a booking."""
     return lib.Deserializable(body, lib.identity)
+
+
+def _raise_server_error(error) -> str:
+    """``lib.request`` error handler: a 5xx raises, any other status returns its body.
+
+    The raised text follows ``lib.error_decoder``'s ``HTTP {code}: {detail}``
+    form; a 4xx body (a lookup fault, the API-gateway envelope) goes on to
+    the error parser.
+    """
+    body = lib.decode(error.read())
+    if error.code >= 500:
+        detail = body.strip()[:500] if body.strip() else error.reason
+        raise Exception(f"HTTP {error.code}: {detail}")
+    return body
 
 
 def _service_point_code_options(point: dict) -> dict:
