@@ -118,6 +118,19 @@ OnlyIncompleteResponse = """{
   }
 }"""
 
+# Test mode answers a search with nothing in the window as an HTTP 400
+# compositeFault API-400 "No service points found"
+# (tests/postnord/fixtures/sandbox/p9-type-id-dk-4.response.json).
+NoServicePointsFaultResponse = """{
+  "servicePointInformationResponse": {
+    "compositeFault": {
+      "faults": [
+        {"faultCode": "API-400", "explanationText": "No service points found"}
+      ]
+    }
+  }
+}"""
+
 LookupForbiddenResponse = (
     '{"error": {"status_code": 403, "error_type": "Forbidden", '
     '"message": "Invalid API Key"}}'
@@ -338,7 +351,11 @@ class TestPostNordServicePointAutoSelect(unittest.TestCase):
         self.assertNotIn("service_point", shipment.meta)
 
     def test_an_empty_window_fails_naming_the_searched_address(self):
-        for response in (EmptyWindowResponse, OnlyIncompleteResponse):
+        for response in (
+            EmptyWindowResponse,
+            OnlyIncompleteResponse,
+            NoServicePointsFaultResponse,
+        ):
             with self.subTest(response=response[:60]):
                 shipment, messages, mock = create(
                     shipment_request(AUTO_SELECT_OPTIONS), [response]
