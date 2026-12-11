@@ -477,7 +477,10 @@ class TestPostNordServicePointAutoSelectTransport(unittest.TestCase):
         self.assert_lookup_only(calls)
         self.assertEqual(len(messages), 1)
         self.assertEqual(messages[0].code, "SHIPPING_SDK_INTERNAL_ERROR")
-        self.assertTrue(messages[0].message.startswith("HTTP 500"), messages[0].message)
+        self.assertTrue(
+            messages[0].message.startswith("service point lookup failed: HTTP 500: "),
+            messages[0].message,
+        )
 
     def test_timeout_fails_as_a_transport_error(self):
         shipment, messages, calls = self.run_with_failing_urlopen(
@@ -487,7 +490,7 @@ class TestPostNordServicePointAutoSelectTransport(unittest.TestCase):
         self.assert_lookup_only(calls)
         self.assertEqual(len(messages), 1)
         self.assertEqual(messages[0].code, "SHIPPING_SDK_INTERNAL_ERROR")
-        self.assertIn("timed out", messages[0].message)
+        self.assertEqual(messages[0].message, "service point lookup failed: timed out")
 
     def test_connection_error_fails_as_a_transport_error(self):
         shipment, messages, calls = self.run_with_failing_urlopen(
@@ -497,7 +500,10 @@ class TestPostNordServicePointAutoSelectTransport(unittest.TestCase):
         self.assert_lookup_only(calls)
         self.assertEqual(messages[0].code, "SHIPPING_SDK_INTERNAL_ERROR")
         self.assertTrue(
-            messages[0].message.startswith("<urlopen error"), messages[0].message
+            messages[0].message.startswith(
+                "service point lookup failed: <urlopen error"
+            ),
+            messages[0].message,
         )
 
 
