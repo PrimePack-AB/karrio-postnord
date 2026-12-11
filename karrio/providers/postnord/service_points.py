@@ -146,6 +146,27 @@ def first_complete_service_point(points: typing.List[dict]) -> typing.Optional[d
     return next((point for point in points if _is_complete(point)), None)
 
 
+def is_empty_window(response: dict) -> bool:
+    """Whether a lookup body is PostNord's answer to a search with no points.
+
+    Test mode answers it with an HTTP 400 compositeFault whose only faults
+    are API-400 "No service points found"
+    (tests/postnord/fixtures/sandbox/p9-type-id-dk-4.response.json).
+    """
+    information = response.get("servicePointInformationResponse") or {}
+    faults = (information.get("compositeFault") or {}).get("faults") or []
+    return (
+        not information.get("servicePoints")
+        and bool(faults)
+        and all(
+            fault.get("faultCode") == "API-400"
+            and str(fault.get("explanationText") or "").strip().lower()
+            == "no service points found"
+            for fault in faults
+        )
+    )
+
+
 def _is_complete(point: dict) -> bool:
     address = point.get("address") or {}
     return all(

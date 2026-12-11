@@ -259,7 +259,7 @@ class Proxy(proxy.Proxy):
         points, lookup_messages = provider_service_points.parse_service_points_response(
             lib.Deserializable(body, lib.identity), self.settings
         )
-        if lookup_messages:
+        if lookup_messages and not provider_service_points.is_empty_window(body):
             return _fault_response(
                 information
                 if provider_error.parse_error_response(information, self.settings)
