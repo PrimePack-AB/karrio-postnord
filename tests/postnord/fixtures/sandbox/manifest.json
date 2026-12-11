@@ -994,6 +994,20 @@
    "description": "a domestic SE to SE PDF MyPack Collect (19) booking through the connector with postnord_service_point_code 233274, the nearest point to the Göteborg recipient: the connector's resolution lookup (typeId 25,54,2) matched it and the booking was sent with it as deliveryParty (partyIdType 156) and A3 plus A7; accepted, bookingId, item id, and printId allocated, printoutComposition {label: 1}, and one SAE-BR-25062401 \"Invalid Customer Number for Application Id\" fault in RuleAction LOG_MODE (no applicationId was sent).",
    "notes": null,
    "probe_note": "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
+  },
+  {
+   "fixture": "p10-service-point-auto-select.response.json",
+   "kind": "response.parsed",
+   "segment": "p10_service_point_auto_select",
+   "source_run": "20261211T154814Z",
+   "source_file": "003-p10_service_point_auto_select.response.parsed.json",
+   "source_path": "20261211T154814Z/003-p10_service_point_auto_select.response.parsed.json",
+   "source_sha256": "f72480b1e0a937f80d217b5f83d29524d319fed095e09ec55e9bb976839b41b1",
+   "sha256": "f72480b1e0a937f80d217b5f83d29524d319fed095e09ec55e9bb976839b41b1",
+   "byte_identical": true,
+   "description": "a domestic SE to SE PDF MyPack Collect (19) booking through the connector with postnord_service_point_auto_select and no code: the connector booked the first point of its lookup, 233274, as deliveryParty (partyIdType 156) with A3 plus A7 and reported it as meta.service_point with auto_selected; accepted, bookingId, item id, and printId allocated, printoutComposition {label: 1}, and one SAE-BR-25062401 \"Invalid Customer Number for Application Id\" fault in RuleAction LOG_MODE (no applicationId was sent).",
+   "notes": null,
+   "probe_note": "docs/notes/sandbox/service-point-auto-select-sandbox-probe.md"
   }
  ]
 }

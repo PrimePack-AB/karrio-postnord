@@ -1,0 +1,104 @@
+{
+ "transport": "response",
+ "body": {
+  "bookingResponse": {
+   "bookingId": "ILPN0010NJZ44NFLCDTDNUYJJSLNXJ",
+   "idInformation": [
+    {
+     "status": "OK",
+     "references": {
+      "item": [],
+      "shipment": [
+       {
+        "referenceType": "IL",
+        "referenceNo": "ILPN0010NJZ44NFLCDTDNUYJJSLNXJ"
+       }
+      ]
+     },
+     "ids": [
+      {
+       "idType": "itemId",
+       "value": "00173215400197409524",
+       "printId": "512249d011164d199dd51af47fb35345"
+      }
+     ],
+     "urls": [
+      {
+       "type": "TRACKING",
+       "url": "https://attracking.postnord.com/se/"
+      }
+     ],
+     "errorResponse": {
+      "message": "General client indata error in LOG mode, soon to be activated",
+      "compositeFault": {
+       "faults": [
+        {
+         "explanationText": "Invalid Customer Number for Application Id",
+         "faultCode": "SAE-BR-25062401",
+         "faultReferences": [
+          {
+           "key": "CustomerOriginValidationError.type",
+           "value": "CUSTOMER_NO_FAULTY"
+          },
+          {
+           "key": "RuleAction",
+           "value": "LOG_MODE"
+          },
+          {
+           "key": "shipment[0].shipmentIdentification.shipmentId",
+           "value": "P10-AUTO-SELECT"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "labelPrintout": [
+   {
+    "itemIds": [
+     {
+      "itemIds": "00173215400197409524",
+      "printId": "512249d011164d199dd51af47fb35345",
+      "basicServiceCode": "19",
+      "status": "OK",
+      "reference": {
+       "item": [],
+       "shipment": []
+      }
+     }
+    ],
+    "printout": {
+     "labelFormat": "PDF",
+     "encoding": "base64",
+     "data": {
+      "omitted": "printout data stored as raw bytes alongside",
+      "file": "003-p10_service_point_auto_select.printout01.pdf",
+      "files": [
+       "003-p10_service_point_auto_select.printout01.pdf"
+      ],
+      "sha256": [
+       "633cf7fb5dabe745d4540034d3ccc7f6793ce86f0ee1623b0e41c660df3d0af6"
+      ]
+     },
+     "type": "LABEL"
+    },
+    "printoutComposition": {
+     "cn23": 0,
+     "label": 1,
+     "cn22": 0,
+     "securityDeclarations": 0,
+     "customsInvoice": 0,
+     "loadList": 0,
+     "dpc": 0,
+     "dangerousGoods": 0,
+     "fraktsedel": 0,
+     "routingDocument": 0,
+     "datametrixbarcode": 0
+    }
+   }
+  ]
+ }
+}

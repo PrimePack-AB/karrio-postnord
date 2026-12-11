@@ -91,6 +91,8 @@ ROUND_NINE_DK = "20261207T134511Z"
 ROUND_NINE_FI_NO = "20261207T134808Z"
 ROUND_NINE_BOOKING = "20261207T135110Z"
 TYPE_ID_NOTE = "docs/notes/sandbox/service-point-type-id-sandbox-probe.md"
+ROUND_TEN = "20261211T154814Z"
+AUTO_SELECT_NOTE = "docs/notes/sandbox/service-point-auto-select-sandbox-probe.md"
 
 CATALOG: typing.Tuple[FixtureSpec, ...] = (
     FixtureSpec(
@@ -550,6 +552,25 @@ CATALOG = CATALOG + tuple(
             "applicationId was sent)."
         ),
         probe_note=TYPE_ID_NOTE,
+    ),
+    FixtureSpec(
+        fixture="p10-service-point-auto-select.response.json",
+        kind="response.parsed",
+        segment="p10_service_point_auto_select",
+        run=ROUND_TEN,
+        capture="003-p10_service_point_auto_select.response.parsed.json",
+        description=(
+            "a domestic SE to SE PDF MyPack Collect (19) booking through the "
+            "connector with postnord_service_point_auto_select and no code: "
+            "the connector booked the first point of its lookup, 233274, as "
+            "deliveryParty (partyIdType 156) with A3 plus A7 and reported it "
+            "as meta.service_point with auto_selected; accepted, bookingId, "
+            "item id, and printId allocated, printoutComposition {label: 1}, "
+            "and one SAE-BR-25062401 \"Invalid Customer Number for "
+            "Application Id\" fault in RuleAction LOG_MODE (no applicationId "
+            "was sent)."
+        ),
+        probe_note=AUTO_SELECT_NOTE,
     ),
 )
 

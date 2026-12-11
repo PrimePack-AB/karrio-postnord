@@ -36,6 +36,7 @@ PROBE_NOTES = (
     PROBE_NOTE,
     NOTES_DIR / "phone-number-policy-sandbox-probe.md",
     NOTES_DIR / "service-point-type-id-sandbox-probe.md",
+    NOTES_DIR / "service-point-auto-select-sandbox-probe.md",
 )
 TYPE_ID_CASES = ("4", "6", "24", "25", "37", "38", "44", "46", "54", "61", "2", "full", "reduced")
 NOTE_ROW = re.compile(
@@ -85,6 +86,7 @@ EXPECTED_SEGMENTS = {
         for case in TYPE_ID_CASES
     },
     "p9_service_point_code": {"response.parsed"},
+    "p10_service_point_auto_select": {"response.parsed"},
 }
 
 
@@ -205,7 +207,7 @@ class TestSandboxEvidenceManifest(unittest.TestCase):
                 self.assertEqual(entry["source_sha256"], table[source])
                 pinned += 1
         # every byte-identical fixture, the printouts included, is pinned
-        self.assertEqual(pinned, 69)
+        self.assertEqual(pinned, 70)
 
     def test_redacted_fixtures_record_no_source_digest(self):
         table = note_capture_table()
