@@ -128,8 +128,9 @@ class Proxy(proxy.Proxy):
         # options.postnord_service_point_auto_select books the first complete
         # point of the same nearest lookup. Unlike the code resolution, a
         # lookup that fails as a request (a timeout, a connection error, a
-        # 5xx) raises, so the SDK reports it as an internal error and callers
-        # can retry it; only an answered lookup becomes a fault body.
+        # 5xx) raises ServicePointLookupFailed, so the SDK reports it as an
+        # internal error that names the lookup and callers can retry it; only
+        # an answered lookup becomes a fault body.
         auto_selected_point = None
         auto_select = request.ctx.get("service_point_auto_select")
         if auto_select is not None:
@@ -232,19 +233,22 @@ class Proxy(proxy.Proxy):
         response to return in place of a booking: the lookup's own error body,
         or a synthesized ``SERVICE_POINT_NOT_FOUND`` naming the searched
         address when the window holds no complete point. A lookup that fails
-        as a request raises out of ``lib.request``.
+        as a request raises ``ServicePointLookupFailed``.
         """
         payload = auto_select["payload"]
         recipient = payload.recipient
         lookup = provider_service_points.service_point_resolution_request(
             recipient, self.settings
         )
-        response = lib.request(
-            url=self._url(lookup.ctx["path"], **lookup.serialize()),
-            trace=self.trace_as("json"),
-            method="GET",
-            on_error=_raise_server_error,
-        )
+        try:
+            response = lib.request(
+                url=self._url(lookup.ctx["path"], **lookup.serialize()),
+                trace=self.trace_as("json"),
+                method="GET",
+                on_error=_raise_server_error,
+            )
+        except (OSError, http.client.HTTPException, _LookupServerError) as failure:
+            raise ServicePointLookupFailed(failure) from failure
 
         body = lib.failsafe(lambda: lib.to_dict(response))
         if not isinstance(body, dict):
@@ -635,8 +639,23 @@ def _raise_server_error(error) -> str:
     body = lib.decode(error.read())
     if error.code >= 500:
         detail = body.strip()[:500] if body.strip() else error.reason
-        raise Exception(f"HTTP {error.code}: {detail}")
+        raise _LookupServerError(f"HTTP {error.code}: {detail}")
     return body
+
+
+class _LookupServerError(Exception):
+    """A lookup answered with a 5xx, in ``lib.error_decoder``'s text form."""
+
+
+class ServicePointLookupFailed(Exception):
+    """An auto-select lookup that failed as a request; no booking was sent.
+
+    The SDK reports it as ``SHIPPING_SDK_INTERNAL_ERROR`` with this text,
+    whose ``service point lookup failed: `` prefix callers match on.
+    """
+
+    def __init__(self, failure: BaseException):
+        super().__init__(f"service point lookup failed: {failure}")
 
 
 def _service_point_code_options(point: dict) -> dict:
