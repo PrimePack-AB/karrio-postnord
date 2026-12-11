@@ -38,4 +38,5 @@ Re-declaration semantics also depend on it: PostNord supports Update and Deletio
 ## Booking additional services
 
 PostNord's additional-service codes ride the unified shipment options: notification channels (A2 letter, A3 SMS, A4 e-mail, A9 voice, B8 driver), the service-point delivery party (A7), and the entry-code free text (ZDC).
+On MyPack Collect (19) the delivery party can also be chosen by the connector: `postnord_service_point_auto_select` books the first point of PostNord's nearest lookup when the shipment names no point, and reports it as `meta.service_point`.
 The connector maps these to karrio options and never sends an unmapped additional service by itself; the README's shipment-options table is the complete mapping.
