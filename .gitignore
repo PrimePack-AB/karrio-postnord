@@ -14,3 +14,4 @@ tests/postnord/fixtures/*.pdf
 tests/postnord/fixtures/*.zpl
 tests/postnord/fixtures/sandbox/*.pdf
 tests/postnord/fixtures/sandbox/*.zpl
+.worktrees/
