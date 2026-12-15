@@ -265,7 +265,7 @@ class ShippingOption(lib.Enum):
     postnord_service_point_code = lib.OptionEnum("servicepointCode", str)
 
     # Booking-time auto-select: on MyPack Collect (19) with neither a code
-    # nor an explicit point, the proxy books the first complete point of the
+    # nor an explicit point, the proxy books the nearest complete point of the
     # same nearest lookup and reports it as meta.service_point. Inert on the
     # wire, so SERVICE_POINT_AUTO_SELECT_OPTIONS keeps it out of the code list.
     postnord_service_point_auto_select = lib.OptionEnum(

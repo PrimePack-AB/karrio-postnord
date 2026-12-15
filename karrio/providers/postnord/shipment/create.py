@@ -1009,7 +1009,7 @@ def shipment_request(
         raise lib.exceptions.FieldError(code_error)
 
     # options.postnord_service_point_auto_select asks the proxy to book the
-    # first point of the nearest lookup; a code or an explicit point wins,
+    # closest point of the nearest lookup; a code or an explicit point wins,
     # and the option is inert on any other service.
     service_point_auto_select = (
         bool(options.postnord_service_point_auto_select.state)

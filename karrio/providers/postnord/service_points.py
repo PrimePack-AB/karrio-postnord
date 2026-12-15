@@ -8,6 +8,7 @@ list of plain dicts (no generated schema), mirroring the transit-time
 dict-parsing precedent.
 """
 
+import math
 import typing
 import karrio.lib as lib
 import karrio.core.models as models
@@ -137,13 +138,22 @@ def match_service_point_code(
     return None
 
 
-def first_complete_service_point(points: typing.List[dict]) -> typing.Optional[dict]:
-    """The first point in the carrier's order that the booking can synthesize.
+def nearest_complete_service_point(
+    points: typing.List[dict],
+) -> typing.Optional[dict]:
+    """The point with the smallest reported distance that the booking can synthesize.
 
-    Service Points v5 returns the nearest points sorted by driving distance;
-    a point missing its id, name or a delivery address member is skipped.
+    A point missing its id, name or a delivery address member is skipped.
+    Among the rest, equal distances keep the carrier's order, and a point
+    whose ``distance`` (Service Points v5 ``routeDistance``) is missing or
+    not a finite number sorts after every point that has one, so a window
+    without distances yields its first complete point.
     """
-    return next((point for point in points if _is_complete(point)), None)
+    return min(
+        (point for point in points if _is_complete(point)),
+        key=_distance_rank,
+        default=None,
+    )
 
 
 def is_empty_window(response: dict) -> bool:
@@ -165,6 +175,21 @@ def is_empty_window(response: dict) -> bool:
             for fault in faults
         )
     )
+
+
+def _distance_rank(point: dict) -> typing.Tuple[bool, float]:
+    distance = _distance(point.get("distance"))
+    return (distance is None, distance if distance is not None else 0.0)
+
+
+def _distance(value: typing.Any) -> typing.Optional[float]:
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return None
+    try:
+        distance = float(value)
+    except ValueError:
+        return None
+    return distance if math.isfinite(distance) else None
 
 
 def _is_complete(point: dict) -> bool:

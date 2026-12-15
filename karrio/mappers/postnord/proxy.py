@@ -125,7 +125,7 @@ class Proxy(proxy.Proxy):
                 return resolved
             request = resolved
 
-        # options.postnord_service_point_auto_select books the first complete
+        # options.postnord_service_point_auto_select books the nearest complete
         # point of the same nearest lookup. Unlike the code resolution, a
         # lookup that fails as a request (a timeout, a connection error, a
         # 5xx) raises ServicePointLookupFailed, so the SDK reports it as an
@@ -226,7 +226,7 @@ class Proxy(proxy.Proxy):
     def _auto_select_service_point(
         self, auto_select: dict
     ) -> typing.Union[typing.Tuple[lib.Serializable, dict], lib.Deserializable]:
-        """Choose the first complete nearest point for an auto-select booking.
+        """Choose the nearest complete point for an auto-select booking.
 
         Returns the booking request rebuilt with the point's six explicit
         detail options and the ``meta.service_point`` record, or the fault
@@ -270,7 +270,7 @@ class Proxy(proxy.Proxy):
                 else body
             )
 
-        point = provider_service_points.first_complete_service_point(points)
+        point = provider_service_points.nearest_complete_service_point(points)
         if point is None:
             searched = dict(
                 street=recipient.address_line1,

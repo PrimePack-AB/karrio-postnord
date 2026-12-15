@@ -1,8 +1,11 @@
 """Sandbox segment ``p10_service_point_auto_select``: an auto-selected MyPack Collect booking.
 
 ``options.postnord_service_point_auto_select`` books a MyPack Collect (19)
-shipment that names no point to the first complete point of the nearest
-lookup the code resolution runs, and reports it as ``meta.service_point``.
+shipment that names no point to the complete point with the smallest
+reported distance in the nearest lookup the code resolution runs, and
+reports it as ``meta.service_point``. P10 fired once, on 2026-12-11, under
+the earlier first-point rule; its recorded window is in ascending distance,
+so both rules choose the same point.
 This segment first runs that lookup directly for the Göteborg recipient (one
 budget-free GET, captured under its own stem) to know which point the
 connector must choose, then books one domestic Stockholm to Göteborg MyPack
@@ -51,7 +54,7 @@ def captured_booking_request(capture_dir: pathlib.Path) -> dict:
     raise AssertionError(f"no booking request captured under {capture_dir}")
 
 
-def first_complete_point(gateway) -> dict:
+def nearest_complete_point(gateway) -> dict:
     """The point the connector must choose, through the same lookup query."""
     request = service_points.service_point_resolution_request(
         lib.to_object(models.Address, payloads.GOTHENBURG), gateway.settings
@@ -60,7 +63,7 @@ def first_complete_point(gateway) -> dict:
         gateway.proxy.find_service_points(request), gateway.settings
     )
     assert not messages, f"the nearest lookup failed: {lib.to_dict(messages)}"
-    point = service_points.first_complete_service_point(points)
+    point = service_points.nearest_complete_service_point(points)
     assert point is not None, "the nearest lookup returned no complete point"
     return point
 
@@ -76,7 +79,7 @@ class TestSandboxP10ServicePointAutoSelect(unittest.TestCase):
         self.maxDiff = None
         gateway = self.session.gateway()
 
-        expected = first_complete_point(gateway)
+        expected = nearest_complete_point(gateway)
         self.session.capture_gateway_calls(gateway, f"{SEGMENT}_nearest")
 
         mapped = gateway.mapper.create_shipment_request(shipment_request())
@@ -122,7 +125,7 @@ class TestSandboxP10ServicePointAutoSelect(unittest.TestCase):
         )
 
         # One nearest GET, then the booking POST whose captured request
-        # carries the first point of the direct lookup as the deliveryParty.
+        # carries the nearest point of the direct lookup as the deliveryParty.
         self.assertEqual(len(bodies), 2, "expected the lookup GET and the booking")
         booking = captured_booking_request(self.session.capture_dir)["data"][
             "shipment"
