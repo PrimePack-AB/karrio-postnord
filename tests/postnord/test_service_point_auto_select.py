@@ -1,14 +1,16 @@
 """PostNord service point auto-select tests.
 
 ``options.postnord_service_point_auto_select`` books a MyPack Collect (19)
-shipment that names no point to the first complete point of the same
-nearest lookup the code resolution runs, and reports it as
-``meta.service_point``. A supplied code or explicit point wins over it; an
+shipment that names no point to the complete point with the smallest
+reported distance in the same nearest lookup the code resolution runs, and
+reports it as ``meta.service_point``. A supplied code or explicit point wins over it; an
 empty window fails with ``SERVICE_POINT_NOT_FOUND`` naming the searched
 address; a failed lookup request fails as a transport error the SDK reports
 as an internal error; neither books.
 """
 
+import json
+import pathlib
 import socket
 import typing
 import unittest
@@ -21,7 +23,9 @@ import karrio.lib as lib
 import karrio.core.models as models
 import karrio.core.utils.helpers as helpers
 
+import karrio.providers.postnord.service_points as provider_service_points
 import karrio.providers.postnord.units as provider_units
+import karrio.providers.postnord.utils as provider_utils
 
 from .fixture import gateway
 from .test_service_point_code_booking import (
@@ -31,8 +35,8 @@ from .test_service_point_code_booking import (
 )
 
 
-# The first point is a parcel locker (typeId 54) ahead of an agent: R6 books
-# the first point the carrier returns, lockers included.
+# The nearest point is a parcel locker (typeId 54) ahead of an agent; lockers
+# are booked like any other point.
 LockerFirstResponse = """{
   "servicePointInformationResponse": {
     "servicePoints": [
@@ -91,6 +95,40 @@ IncompleteFirstResponse = """{
           "streetNumber": "70",
           "postalCode": "11164"
         }
+      }
+    ]
+  }
+}"""
+
+# The carrier's order is not the distance order: the farther point comes first.
+UnorderedResponse = """{
+  "servicePointInformationResponse": {
+    "servicePoints": [
+      {
+        "servicePointId": "1003370",
+        "name": "Pressbyran Central",
+        "routeDistance": 850,
+        "deliveryAddress": {
+          "countryCode": "SE",
+          "city": "STOCKHOLM",
+          "streetName": "Klarabergsviadukten",
+          "streetNumber": "70",
+          "postalCode": "11164"
+        },
+        "type": {"typeId": 25, "typeName": "Servicepoint"}
+      },
+      {
+        "servicePointId": "588462",
+        "name": "Hemköp Sjövikshallen",
+        "routeDistance": 412,
+        "deliveryAddress": {
+          "countryCode": "SE",
+          "city": "STOCKHOLM",
+          "streetName": "Sjövikstorget",
+          "streetNumber": "17",
+          "postalCode": "11758"
+        },
+        "type": {"typeId": 25, "typeName": "Servicepoint"}
       }
     ]
   }
@@ -280,7 +318,19 @@ class TestPostNordServicePointAutoSelect(unittest.TestCase):
         assert shipment is not None
         self.assertEqual(shipment.meta["service_point"], FIRST_POINT_META)
 
-    def test_books_a_parcel_locker_when_it_is_first(self):
+    def test_books_the_nearest_point_of_an_unordered_window(self):
+        shipment, messages, mock = create(
+            shipment_request(AUTO_SELECT_OPTIONS),
+            [UnorderedResponse, BookingResponse],
+        )
+        self.assertEqual(messages, [])
+        self.assertEqual(
+            sent_booking(mock.call_args_list[1]), explicit_booking(FIRST_POINT_DETAILS)
+        )
+        assert shipment is not None
+        self.assertEqual(shipment.meta["service_point"], FIRST_POINT_META)
+
+    def test_books_a_parcel_locker_when_it_is_nearest(self):
         shipment, messages, mock = create(
             shipment_request(AUTO_SELECT_OPTIONS),
             [LockerFirstResponse, BookingResponse],
@@ -505,6 +555,92 @@ class TestPostNordServicePointAutoSelectTransport(unittest.TestCase):
             ),
             messages[0].message,
         )
+
+
+def point(id: str, distance: typing.Any = None, complete: bool = True) -> dict:
+    """A normalized lookup point; ``distance`` is left out when it is None."""
+    address = {
+        "address_line1": "Gatan 1",
+        "postal_code": "11122",
+        "country_code": "SE",
+        **({"city": "STOCKHOLM"} if complete else {}),
+    }
+    return {
+        "id": id,
+        "name": f"Point {id}",
+        "address": address,
+        **({"distance": distance} if distance is not None else {}),
+    }
+
+
+def chosen(points: typing.List[dict]) -> typing.Optional[str]:
+    selected = provider_service_points.nearest_complete_service_point(points)
+    return selected["id"] if selected else None
+
+
+class TestNearestCompleteServicePoint(unittest.TestCase):
+    def test_an_unordered_window_yields_the_nearest_point(self):
+        self.assertEqual(
+            chosen([point("a", 850), point("b", 412), point("c", 1200)]), "b"
+        )
+
+    def test_equal_distances_keep_the_carrier_order(self):
+        self.assertEqual(
+            chosen([point("a", 850), point("b", 412), point("c", 412)]), "b"
+        )
+
+    def test_a_point_without_a_distance_sorts_after_one_with_a_distance(self):
+        self.assertEqual(chosen([point("a"), point("b", 2500)]), "b")
+
+    def test_an_unparseable_distance_counts_as_missing(self):
+        for distance in ({"distance": None}, "far", True, float("nan")):
+            with self.subTest(distance=distance):
+                self.assertEqual(chosen([point("a", distance), point("b", 900)]), "b")
+
+    def test_a_numeric_distance_string_is_parsed(self):
+        self.assertEqual(chosen([point("a", 900), point("b", "412")]), "b")
+
+    def test_without_any_distance_the_first_complete_point_wins(self):
+        self.assertEqual(chosen([point("a"), point("b", "far"), point("c")]), "a")
+
+    def test_an_incomplete_point_is_skipped_however_near(self):
+        self.assertEqual(
+            chosen([point("a", 10, complete=False), point("b", 900)]), "b"
+        )
+
+    def test_an_empty_window_yields_no_point(self):
+        self.assertIsNone(chosen([]))
+        self.assertIsNone(chosen([point("a", 10, complete=False)]))
+
+
+class TestNearestCompleteServicePointOverTheP10Window(unittest.TestCase):
+    """The rule over the window sandbox probe P10 booked from.
+
+    P10 (run 20261211T154814Z, booked under the earlier first-point rule)
+    accepted point 233274 as deliveryParty; its lookups are byte-identical to
+    p9-type-id-reduced.response.json (docs/notes/sandbox/
+    service-point-auto-select-sandbox-probe.md). That window is in ascending
+    routeDistance, so the nearest point is the same point P10 booked.
+    """
+
+    def test_the_recorded_window_yields_the_booked_point(self):
+        fixture = (
+            pathlib.Path(__file__).parent
+            / "fixtures"
+            / "sandbox"
+            / "p9-type-id-reduced.response.json"
+        )
+        body = json.loads(fixture.read_text())["body"]
+        points, messages = provider_service_points.parse_service_points_response(
+            lib.Deserializable(body, lib.identity),
+            typing.cast(provider_utils.Settings, gateway.settings),
+        )
+        self.assertEqual(messages, [])
+        distances = [p["distance"] for p in points]
+        self.assertEqual(distances, sorted(distances))
+        self.assertEqual(chosen(points), "233274")
+        self.assertEqual(points[0]["id"], "233274")
+        self.assertEqual(points[0]["distance"], 1192)
 
 
 if __name__ == "__main__":
